@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { heroImages, heroWords } from "./data";
+import { useEffect, useState, type ReactNode } from "react";
+import { heroImages } from "./data";
 import { HeroEnquiryForm } from "./hero-enquiry-form";
 import { GoogleGIcon } from "./icons";
 import { TripadvisorBadge } from "./tripadvisor-badge";
@@ -12,7 +12,15 @@ import { SiteImg } from "./media";
 const SLIDE_INTERVAL = 5000; // Owl Carousel autoplay default
 const WORD_INTERVAL = 5000;
 
-export function HeroSection({ tourRadar }: { tourRadar: TourRadarSummary }) {
+type Props = {
+  tourRadar: TourRadarSummary;
+  prefix: ReactNode;
+  /** Phrases that take turns after the prefix */
+  words: ReactNode[];
+  subtitle: ReactNode;
+};
+
+export function HeroSection({ tourRadar, prefix, words, subtitle }: Props) {
   const [slide, setSlide] = useState(0);
   // Number of word-rotation ticks. The source's first tick re-activates word 0,
   // so the first word stays up for two intervals.
@@ -20,15 +28,15 @@ export function HeroSection({ tourRadar }: { tourRadar: TourRadarSummary }) {
 
   useEffect(() => {
     const slides = window.setInterval(() => setSlide((s) => (s + 1) % heroImages.length), SLIDE_INTERVAL);
-    const words = window.setInterval(() => setTicks((t) => t + 1), WORD_INTERVAL);
+    const wordTimer = window.setInterval(() => setTicks((t) => t + 1), WORD_INTERVAL);
     return () => {
       window.clearInterval(slides);
-      window.clearInterval(words);
+      window.clearInterval(wordTimer);
     };
   }, []);
 
-  const active = ticks === 0 ? 0 : (ticks - 1) % heroWords.length;
-  const prev = ticks === 0 ? -1 : (active - 1 + heroWords.length) % heroWords.length;
+  const active = ticks === 0 ? 0 : (ticks - 1) % words.length;
+  const prev = ticks === 0 ? -1 : (active - 1 + words.length) % words.length;
 
   return (
     <div className="hero-section-wrapper">
@@ -43,11 +51,11 @@ export function HeroSection({ tourRadar }: { tourRadar: TourRadarSummary }) {
           </div>
           <div className="overlay-tagline">
             <h1 className="hero-title">
-              <span className="hero-prefix">Sri Lanka Tours:</span>
+              <span className="hero-prefix">{prefix}</span>
               <span className="hero-rotating" aria-live="polite">
-                {heroWords.map((word, i) => (
+                {words.map((word, i) => (
                   <span
-                    key={word}
+                    key={i}
                     className={`hero-word${i === active ? " is-active" : ""}${i === prev ? " is-prev" : ""}`}
                   >
                     {word}
@@ -55,10 +63,7 @@ export function HeroSection({ tourRadar }: { tourRadar: TourRadarSummary }) {
                 ))}
               </span>
             </h1>
-            <p className="hero-subtitle">
-              Custom Sri Lanka holiday packages with expert local guides — beaches, wildlife, culture &amp; adventure
-              in one unforgettable trip.
-            </p>
+            {subtitle}
             {/* Phones: the hero is too short for the form, so this jumps to the copy below it */}
             <a className="btn common-btn hero-enquiry-jump" href="#hero-enquiry">
               Send an Inquiry

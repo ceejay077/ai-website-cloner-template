@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { BonanzaPopup } from "@/components/sites/showlanka/bonanza";
 import { toursPage } from "@/components/sites/showlanka/content/pages";
-import { SubPageHero } from "@/components/sites/showlanka/subpage-parts";
+import { Editable } from "@/components/sites/showlanka/editable";
+import { SubPageHero } from "@/components/sites/showlanka/sub-page-hero";
 import { ToursList } from "@/components/sites/showlanka/tours-list";
 import { getTours } from "@/lib/server/content";
 import { pageMetadata } from "@/lib/server/seo";
@@ -13,11 +14,11 @@ export default async function ToursPage() {
   const tours = await getTours();
   return (
     <>
-      <SubPageHero hero={toursPage.hero} />
+      <SubPageHero page="tours" hero={toursPage.hero} />
       <section className="flex package-content">
         <div className="container">
-          <h2 className="sub-page-title border-after">{toursPage.heading}</h2>
-          <p>{toursPage.intro}</p>
+          <Editable id="tours.title" className="sub-page-title border-after" />
+          <Editable id="tours.intro" />
         </div>
       </section>
       <Suspense>

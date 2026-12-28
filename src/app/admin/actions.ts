@@ -3,10 +3,12 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { draftToNews, draftToTour, type NewsDraft, type TourDraft } from "@/components/admin/models";
-import { sanitizeArticleHtml } from "@/lib/article-html";
+import { findBlock } from "@/components/sites/showlanka/content/blocks";
+import { sanitizeArticleHtml, sanitizeRichHtml } from "@/lib/article-html";
 import { adminNews, adminTours, builtinNewsItem, builtinTour, isBuiltinNews, isBuiltinTour, slugInUse } from "@/lib/server/content";
 import { check } from "@/lib/server/db";
 import { deleteEnquiry, ENQUIRY_STATUSES, setEnquiryStatus, type EnquiryStatus } from "@/lib/server/enquiries";
+import { cleanBlockHtml } from "@/lib/server/page-content";
 import { clearLoginFailures, clientIp, loginLockedFor, recordLoginFailure, requireAdmin } from "@/lib/server/session";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 
@@ -101,7 +103,7 @@ export async function saveTour(_prev: FormState, formData: FormData): Promise<Fo
   const draft = parseDraft<TourDraft>(formData);
   if (!draft) return { errors: ["The form could not be read. Please try again."] };
   const original = String(formData.get("original") ?? "");
-  const result = draftToTour(draft);
+  const result = draftToTour({ ...draft, intro: sanitizeRichHtml(String(draft.intro ?? "")) });
   if (!result.ok) return { errors: result.errors };
   const tour = result.value;
 
@@ -219,6 +221,35 @@ export async function saveSeo(path: string, title: string, description: string):
   refreshSite();
   revalidatePath("/admin/seo");
   return { ok: true };
+}
+
+// ---------- Page content (headings and text) ----------
+
+export type SaveContentResult = { ok: true; saved: string | null } | { ok: false; error: string };
+
+/** Saves one block. null puts the built-in text back; empty HTML hides the block. */
+export async function saveContent(id: string, html: string | null): Promise<SaveContentResult> {
+  await requireAdmin();
+  const block = findBlock(id);
+  if (!block) return { ok: false, error: "Unknown text." };
+  const clean = html === null ? null : cleanBlockHtml(block, String(html));
+  if (html !== null && clean === null) return { ok: false, error: "This must be a single heading or paragraph." };
+  if (clean && clean.length > 200_000) return { ok: false, error: "This text is too long." };
+  const saved = clean === block.html ? null : clean;
+  try {
+    const supabase = await createClient();
+    if (saved === null) check(await supabase.from("page_content").delete().eq("id", id), "reset page content");
+    else
+      check(
+        await supabase.from("page_content").upsert({ id, html: saved, updated_at: new Date().toISOString() }, { onConflict: "id" }),
+        "save page content",
+      );
+  } catch (e) {
+    console.error(e);
+    return { ok: false, error: "Could not save. Please try again." };
+  }
+  refreshSite();
+  return { ok: true, saved };
 }
 
 // ---------- Images (replacement + alt text) ----------

@@ -1,7 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ASSETS, googleReviews } from "./data";
 import { PlayIcon } from "./icons";
 import { TripadvisorBadge } from "./tripadvisor-badge";
@@ -13,11 +13,11 @@ const VIDEO_ID = "Szkym8CIPes";
 const VIDEO_URL = `https://www.youtube.com/watch?v=${VIDEO_ID}&list=PLglAFGJWHrBducvofQ0pYZ9lj8-SpQA2D`;
 const AUTOPLAY_MS = 6000;
 
-function VideoReview() {
+function VideoReview({ heading }: { heading: ReactNode }) {
   const [playing, setPlaying] = useState(false);
   return (
     <div className="col-lg-3 col-12 video-review-wrapper">
-      <h4>Visual Chronicles: Narratives of Adventure in Motion</h4>
+      {heading}
       <div className="video-container">
         <div className="video-inner-wrapper">
           <BgImage className="bg-image" label="Happy customer" url={`${ASSETS}/images/review-pic.png`} />
@@ -167,14 +167,13 @@ function GoogleReviews() {
   );
 }
 
-export function ReviewSection({ tourRadar }: { tourRadar: TourRadarSummary }) {
+export function ReviewSection({ tourRadar, heading, videoHeading }: { tourRadar: TourRadarSummary; heading: ReactNode; videoHeading: ReactNode }) {
   return (
     <section className="review-section" id="review-section">
       <div className="container-fluid">
-        <p className="uppercase-subtitle border-after">Traveler Tales</p>
-        <h2 className="section-title">Inspiring Stories from Around the Globe</h2>
+        {heading}
         <div className="row">
-          <VideoReview />
+          <VideoReview heading={videoHeading} />
           <div className="col-lg-9 col-12">
             <div className="row">
               <div className="col-12 col-lg-4 review-content tr-column">

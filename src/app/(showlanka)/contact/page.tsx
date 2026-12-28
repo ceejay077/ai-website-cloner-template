@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { ContactForm } from "@/components/sites/showlanka/contact-form";
 import { contactPage } from "@/components/sites/showlanka/content/pages";
 import { DeferredIframe } from "@/components/sites/showlanka/deferred-iframe";
-import { SubPageHero } from "@/components/sites/showlanka/subpage-parts";
+import { Editable } from "@/components/sites/showlanka/editable";
+import { SubPageHero } from "@/components/sites/showlanka/sub-page-hero";
 import { pageMetadata } from "@/lib/server/seo";
 
 export const generateMetadata = (): Promise<Metadata> => pageMetadata("/contact");
@@ -10,10 +11,10 @@ export const generateMetadata = (): Promise<Metadata> => pageMetadata("/contact"
 export default function ContactPage() {
   return (
     <>
-      <SubPageHero hero={contactPage.hero} />
+      <SubPageHero page="contact" hero={contactPage.hero} />
       <section className="flex subpage-content">
         <div className="container">
-          <h2 className="sub-page-title border-after">{contactPage.heading}</h2>
+          <Editable id="contact.title" className="sub-page-title border-after" />
           <ContactForm />
         </div>
       </section>
@@ -34,22 +35,12 @@ export default function ContactPage() {
               </div>
             </div>
             <div className="col-12 col-lg-4">
-              <p className="uppercase-subtitle">address</p>
-              <p>
-                Show Lanka Tours, <br />
-                21, 1/6, Nelu Gardens,
-                <br />
-                Yatiyana, <br />
-                Minuwangoda 11550
-              </p>
-              <p className="uppercase-subtitle">phone</p>
-              <p>
-                0094 779 144664
-                <br />
-                0094 112281729
-              </p>
-              <p className="uppercase-subtitle">email</p>
-              <a href="mailto:showlankatours@gmail.com">showlankatours@gmail.com</a>
+              <Editable id="contact.address.label" className="uppercase-subtitle" />
+              <Editable id="contact.address" />
+              <Editable id="contact.phone.label" className="uppercase-subtitle" />
+              <Editable id="contact.phone" />
+              <Editable id="contact.email.label" className="uppercase-subtitle" />
+              <Editable id="contact.email" />
             </div>
           </div>
         </div>

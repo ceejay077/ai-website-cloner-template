@@ -1,4 +1,6 @@
-import { team, teamIntro } from "./content/pages";
+import { teamKey } from "./content/blocks";
+import { team } from "./content/pages";
+import { Editable } from "./editable";
 import { upload } from "./site-link";
 import { BgImage } from "./media";
 
@@ -7,17 +9,17 @@ export function TeamSection({ id, className }: { id?: string; className?: string
   return (
     <section id={id} className={className}>
       <div className="container">
-        <p className="uppercase-subtitle border-after">Meet the Faces Behind the Magic</p>
-        <h2 className="section-title">The Team That Drives Us</h2>
-        <p>{teamIntro}</p>
+        <Editable id="team.kicker" className="uppercase-subtitle border-after" />
+        <Editable id="team.title" className="section-title" />
+        <Editable id="team.intro" />
         <div className="row bordered-posts">
           {team.map((m) => (
             <article key={m.name} className="col-lg-3 col-12 fourcol-container">
               <div className="row fourcol-inner flex flex-1">
                 <BgImage className="col-12 bg-image-container" label={m.name} url={upload(m.image)} />
                 <div className="col-12 text-content">
-                  <h3>{m.name}</h3>
-                  <p>{m.role}</p>
+                  <Editable id={`team.${teamKey(m)}.name`} />
+                  <Editable id={`team.${teamKey(m)}.role`} />
                 </div>
               </div>
             </article>

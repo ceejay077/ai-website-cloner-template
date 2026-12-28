@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2, Mail, MessageCircle, Phone } from "lucide-react";
+import { Editable } from "@/components/sites/showlanka/editable";
 import { ENQUIRY_EMAIL } from "@/components/sites/showlanka/enquiry";
 import { ThankYouConversion } from "@/components/sites/showlanka/thank-you-conversion";
 import { pageMetadata } from "@/lib/server/seo";
@@ -8,20 +9,7 @@ import { pageMetadata } from "@/lib/server/seo";
 export const generateMetadata = (): Promise<Metadata> =>
   pageMetadata("/thank-you", undefined, { robots: { index: false, follow: false } });
 
-const steps = [
-  {
-    title: "We review your enquiry",
-    text: "Our local travel team reads every request personally.",
-  },
-  {
-    title: "We reach out to you",
-    text: "Expect a reply by email or phone, usually within 24 hours.",
-  },
-  {
-    title: "We tailor your trip",
-    text: "Together we shape an itinerary that fits your dates and budget.",
-  },
-];
+const steps = ["review", "contact", "tailor"];
 
 export default function ThankYouPage() {
   return (
@@ -31,25 +19,23 @@ export default function ThankYouPage() {
         <div className="container">
           <div className="thank-you__card">
             <CheckCircle2 className="thank-you__icon" aria-hidden="true" strokeWidth={1.5} />
-            <h1 className="thank-you__title">Thank you!</h1>
-            <p className="thank-you__lead">
-              Your enquiry has been received. Our team will be in touch with you shortly.
-            </p>
+            <Editable id="thankyou.title" className="thank-you__title" />
+            <Editable id="thankyou.lead" className="thank-you__lead" />
 
             <ol className="thank-you__steps">
               {steps.map((step, i) => (
-                <li key={step.title}>
+                <li key={step}>
                   <span className="thank-you__step-num">{i + 1}</span>
                   <div>
-                    <h2>{step.title}</h2>
-                    <p>{step.text}</p>
+                    <Editable id={`thankyou.${step}.title`} />
+                    <Editable id={`thankyou.${step}.text`} />
                   </div>
                 </li>
               ))}
             </ol>
 
             <div className="thank-you__contact">
-              <p>Need to reach us sooner?</p>
+              <Editable id="thankyou.sooner" />
               <ul>
                 <li>
                   <a href="tel:+94779144664">

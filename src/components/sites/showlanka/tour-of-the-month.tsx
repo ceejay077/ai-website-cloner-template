@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { ASSETS } from "./data";
 import { BgImage } from "./media";
 
 const SPEED = 0.6;
 
-export function TourOfTheMonth() {
+/** `children` is the heading and text shown over the image. */
+export function TourOfTheMonth({ children }: { children: ReactNode }) {
   const bgRef = useRef<HTMLDivElement>(null);
 
   // Same parallax as theme.js: translateY((scrollTop - elementTop) * 0.6) while in view.
@@ -32,12 +33,7 @@ export function TourOfTheMonth() {
       <article className="fullpage-container">
         <BgImage ref={bgRef} className="bg-image-container" label="Tour of the month" url={`${ASSETS}/images/lotus-tower.jpg`} />
         <div className="flex flex-col text-content">
-          <p className="uppercase-subtitle border-after">Discover Unforgettable Adventures</p>
-          <h2 className="section-title">Tour of the month</h2>
-          <p>
-            This month, we invite you to embark on an unforgettable journey with history, culture, and natural beauty
-            intertwine to create an experience like no other
-          </p>
+          {children}
           <Link className="common-btn" href="/sri-lanka-express">
             Read More<span className="sr-only"> about Tour of the month</span>
           </Link>

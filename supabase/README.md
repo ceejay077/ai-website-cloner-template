@@ -1,7 +1,7 @@
 # Supabase setup (admin panel)
 
 The website and the admin panel at `/admin` store everything in Supabase:
-enquiries, visitor stats, tour and article edits, SEO titles/descriptions, image
+enquiries, visitor stats, tour and article edits, page text, SEO titles/descriptions, image
 replacements and alt text, and uploaded images (Storage bucket `media`).
 
 ## 1. Create the tables
@@ -50,8 +50,9 @@ Never put the secret key in a `NEXT_PUBLIC_` variable.
 | Section | What it changes |
 | --- | --- |
 | Enquiries | Contact-form enquiries: read, set status, reply, delete |
-| Tours & prices | Prices per party size, "was" prices (discount badge), images, itinerary; new tours |
+| Tours & prices | Prices per party size, "was" prices (discount badge), introduction, images, itinerary; new tours |
 | Travel news | Write, edit and hide articles on the News & Offers page |
+| Page content | Headings and text on every page and in the footer, including the tag (H1–H4, P); hide a text or restore the original |
 | SEO | Meta title + description for every page, tour and article |
 | Images & alt text | Replace any site image and set its alt text |
 | Website traffic | Cookieless visitor stats |

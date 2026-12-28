@@ -4,13 +4,17 @@ import Image from "@tiptap/extension-image";
 import { TableKit } from "@tiptap/extension-table";
 import TextAlign from "@tiptap/extension-text-align";
 import { Placeholder } from "@tiptap/extensions";
+import { Fragment, Slice } from "@tiptap/pm/model";
+import { TextSelection } from "@tiptap/pm/state";
 import type { EditorView } from "@tiptap/pm/view";
-import { EditorContent, useEditor } from "@tiptap/react";
+import { EditorContent, Node, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import {
   Bold,
+  Heading1,
   Heading2,
   Heading3,
+  Heading4,
   ImagePlus,
   Italic,
   Link as LinkIcon,
@@ -46,10 +50,40 @@ function normaliseUrl(raw: string) {
 }
 
 /**
- * Rich-text article editor (TipTap). Produces HTML; the Server Action sanitises it before saving.
+ * article: headings 2–3 and everything else (the headline is the page's H1)
+ * rich:    the same with headings 1–4
+ * text:    a single heading or paragraph, with a choice of tag
+ * inline:  a single line of words, no tag to choose
+ */
+export type EditorMode = "article" | "rich" | "text" | "inline";
+
+const HEADINGS = [
+  { level: 1, icon: Heading1 },
+  { level: 2, icon: Heading2 },
+  { level: 3, icon: Heading3 },
+  { level: 4, icon: Heading4 },
+] as const;
+
+/** Document that holds exactly one block, for the "text" and "inline" modes. */
+const SingleBlockDocument = Node.create({ name: "doc", topNode: true, content: "block" });
+
+type Props = {
+  id?: string;
+  value: string;
+  onChange: (html: string) => void;
+  placeholder?: string;
+  mode?: EditorMode;
+  /** Accessible name of the text area */
+  label?: string;
+};
+
+/**
+ * Rich-text editor (TipTap). Produces HTML; the Server Action sanitises it before saving.
  * Images upload to the media bucket from the toolbar, by drag and drop, or by pasting.
  */
-export function RichTextEditor({ id, value, onChange, placeholder }: { id?: string; value: string; onChange: (html: string) => void; placeholder?: string }) {
+export function RichTextEditor({ id, value, onChange, placeholder, mode = "article", label = "Article" }: Props) {
+  const single = mode === "text" || mode === "inline";
+  const headings = HEADINGS.filter((h) => (mode === "article" ? h.level === 2 || h.level === 3 : mode !== "inline"));
   const fileInput = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(0);
   const [error, setError] = useState("");
@@ -84,37 +118,78 @@ export function RichTextEditor({ id, value, onChange, placeholder }: { id?: stri
     immediatelyRender: false,
     shouldRerenderOnTransaction: true,
     extensions: [
+      ...(single ? [SingleBlockDocument] : []),
       StarterKit.configure({
-        heading: { levels: [2, 3] },
+        heading: headings.length ? { levels: headings.map((h) => h.level) } : false,
+        ...(single
+          ? {
+              document: false,
+              blockquote: false,
+              bulletList: false,
+              codeBlock: false,
+              horizontalRule: false,
+              listItem: false,
+              listKeymap: false,
+              orderedList: false,
+              trailingNode: false,
+            }
+          : {}),
         link: { openOnClick: false, autolink: true, defaultProtocol: "https", HTMLAttributes: { target: null, rel: null } },
       }),
-      Image.configure({ inline: false, allowBase64: false }),
-      TableKit.configure({ table: { resizable: true } }),
-      TextAlign.configure({ types: ["heading", "paragraph"] }),
+      ...(single
+        ? []
+        : [
+            Image.configure({ inline: false, allowBase64: false }),
+            TableKit.configure({ table: { resizable: true } }),
+            TextAlign.configure({ types: ["heading", "paragraph"] }),
+          ]),
       Placeholder.configure({ placeholder: placeholder ?? "Write the article…" }),
     ],
     content: value,
     editorProps: {
-      attributes: { ...(id ? { id } : {}), class: "rte-content", "aria-label": "Article", "aria-multiline": "true", role: "textbox" },
+      attributes: { ...(id ? { id } : {}), class: cn("rte-content", single && "rte-single"), "aria-label": label, "aria-multiline": "true", role: "textbox" },
       handleDrop: (view, event, _slice, moved) => {
         const files = imageFiles(event.dataTransfer?.files);
         if (moved || !files.length) return false;
         event.preventDefault();
+        if (single) return true;
         const pos = view.posAtCoords({ left: event.clientX, top: event.clientY })?.pos;
         void insertImages(view, files, pos);
         return true;
       },
       handlePaste: (view, event) => {
+        // One block only: paste as plain text, with line breaks instead of new paragraphs.
+        const text = single ? event.clipboardData?.getData("text/plain").trim() : "";
+        if (text) {
+          event.preventDefault();
+          const { hardBreak } = view.state.schema.nodes;
+          const nodes = text.split(/\s*\r?\n\s*/).flatMap((line, i) => [...(i ? [hardBreak.create()] : []), view.state.schema.text(line)]);
+          view.dispatch(view.state.tr.replaceSelection(new Slice(Fragment.from(nodes), 0, 0)).scrollIntoView());
+          return true;
+        }
         const files = imageFiles(event.clipboardData?.files);
         if (!files.length) return false;
         event.preventDefault();
+        if (single) return true;
         void insertImages(view, files);
         return true;
       },
-      handleKeyDown: (_view, event) => {
+      handleKeyDown: (view, event) => {
         if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
           event.preventDefault();
           setLinkOpen(true);
+          return true;
+        }
+        // Select the words, not the block around them, so typing over everything keeps the tag.
+        if (single && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "a") {
+          event.preventDefault();
+          const { doc, tr } = view.state;
+          view.dispatch(tr.setSelection(TextSelection.create(doc, 1, doc.content.size - 1)));
+          return true;
+        }
+        if (single && event.key === "Enter") {
+          event.preventDefault();
+          view.dispatch(view.state.tr.replaceSelectionWith(view.state.schema.nodes.hardBreak.create()).scrollIntoView());
           return true;
         }
         return false;
@@ -124,7 +199,7 @@ export function RichTextEditor({ id, value, onChange, placeholder }: { id?: stri
   });
 
   if (!editor) {
-    return <div className={cn(inputClass, "min-h-96 text-slate-400")}>Loading editor…</div>;
+    return <div className={cn(inputClass, single ? "min-h-24" : "min-h-96", "text-slate-400")}>Loading editor…</div>;
   }
 
   const openLink = () => {
@@ -160,16 +235,24 @@ export function RichTextEditor({ id, value, onChange, placeholder }: { id?: stri
             <Redo2 />
           </Tool>
           <Divider />
-          <Tool label="Paragraph" active={editor.isActive("paragraph") && !inTable} onClick={() => editor.chain().focus().setParagraph().run()}>
-            <Pilcrow />
-          </Tool>
-          <Tool label="Heading" active={editor.isActive("heading", { level: 2 })} onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}>
-            <Heading2 />
-          </Tool>
-          <Tool label="Sub-heading" active={editor.isActive("heading", { level: 3 })} onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}>
-            <Heading3 />
-          </Tool>
-          <Divider />
+          {mode !== "inline" && (
+            <>
+              <Tool label="Paragraph <p>" active={editor.isActive("paragraph") && !inTable} onClick={() => editor.chain().focus().setParagraph().run()}>
+                <Pilcrow />
+              </Tool>
+              {headings.map(({ level, icon: Icon }) => (
+                <Tool
+                  key={level}
+                  label={`Heading ${level} <h${level}>`}
+                  active={editor.isActive("heading", { level })}
+                  onClick={() => editor.chain().focus().toggleHeading({ level }).run()}
+                >
+                  <Icon />
+                </Tool>
+              ))}
+              <Divider />
+            </>
+          )}
           <Tool label="Bold (Ctrl+B)" active={editor.isActive("bold")} onClick={() => editor.chain().focus().toggleBold().run()}>
             <Bold />
           </Tool>
@@ -185,41 +268,45 @@ export function RichTextEditor({ id, value, onChange, placeholder }: { id?: stri
           <Tool label="Link (Ctrl+K)" active={editor.isActive("link") || linkOpen} onClick={() => (linkOpen ? setLinkOpen(false) : openLink())}>
             <LinkIcon />
           </Tool>
-          <Divider />
-          <Tool label="Align left" active={editor.isActive({ textAlign: "left" })} onClick={() => editor.chain().focus().setTextAlign("left").run()}>
-            <TextAlignStart />
-          </Tool>
-          <Tool label="Align centre" active={editor.isActive({ textAlign: "center" })} onClick={() => editor.chain().focus().setTextAlign("center").run()}>
-            <TextAlignCenter />
-          </Tool>
-          <Tool label="Align right" active={editor.isActive({ textAlign: "right" })} onClick={() => editor.chain().focus().setTextAlign("right").run()}>
-            <TextAlignEnd />
-          </Tool>
-          <Divider />
-          <Tool label="Bulleted list" active={editor.isActive("bulletList")} onClick={() => editor.chain().focus().toggleBulletList().run()}>
-            <List />
-          </Tool>
-          <Tool label="Numbered list" active={editor.isActive("orderedList")} onClick={() => editor.chain().focus().toggleOrderedList().run()}>
-            <ListOrdered />
-          </Tool>
-          <Tool label="Quote" active={editor.isActive("blockquote")} onClick={() => editor.chain().focus().toggleBlockquote().run()}>
-            <Quote />
-          </Tool>
-          <Tool label="Divider line" onClick={() => editor.chain().focus().setHorizontalRule().run()}>
-            <Minus />
-          </Tool>
-          <Divider />
-          <Tool label="Insert image" onClick={() => fileInput.current?.click()} disabled={uploading > 0}>
-            {uploading > 0 ? <LoaderCircle className="animate-spin" /> : <ImagePlus />}
-          </Tool>
-          <Tool
-            label="Insert table"
-            active={inTable}
-            disabled={inTable}
-            onClick={() => editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()}
-          >
-            <TableIcon />
-          </Tool>
+          {!single && (
+            <>
+              <Divider />
+              <Tool label="Align left" active={editor.isActive({ textAlign: "left" })} onClick={() => editor.chain().focus().setTextAlign("left").run()}>
+                <TextAlignStart />
+              </Tool>
+              <Tool label="Align centre" active={editor.isActive({ textAlign: "center" })} onClick={() => editor.chain().focus().setTextAlign("center").run()}>
+                <TextAlignCenter />
+              </Tool>
+              <Tool label="Align right" active={editor.isActive({ textAlign: "right" })} onClick={() => editor.chain().focus().setTextAlign("right").run()}>
+                <TextAlignEnd />
+              </Tool>
+              <Divider />
+              <Tool label="Bulleted list" active={editor.isActive("bulletList")} onClick={() => editor.chain().focus().toggleBulletList().run()}>
+                <List />
+              </Tool>
+              <Tool label="Numbered list" active={editor.isActive("orderedList")} onClick={() => editor.chain().focus().toggleOrderedList().run()}>
+                <ListOrdered />
+              </Tool>
+              <Tool label="Quote" active={editor.isActive("blockquote")} onClick={() => editor.chain().focus().toggleBlockquote().run()}>
+                <Quote />
+              </Tool>
+              <Tool label="Divider line" onClick={() => editor.chain().focus().setHorizontalRule().run()}>
+                <Minus />
+              </Tool>
+              <Divider />
+              <Tool label="Insert image" onClick={() => fileInput.current?.click()} disabled={uploading > 0}>
+                {uploading > 0 ? <LoaderCircle className="animate-spin" /> : <ImagePlus />}
+              </Tool>
+              <Tool
+                label="Insert table"
+                active={inTable}
+                disabled={inTable}
+                onClick={() => editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()}
+              >
+                <TableIcon />
+              </Tool>
+            </>
+          )}
           {uploading > 0 && <span className="ml-1 text-xs text-slate-500">Uploading {uploading === 1 ? "image" : `${uploading} images`}…</span>}
         </div>
 

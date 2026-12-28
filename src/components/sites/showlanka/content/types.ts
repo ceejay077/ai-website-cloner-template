@@ -29,6 +29,8 @@ export type Tour = {
   tabs: { name: string; items: string[] }[];
   /** Ordered route stops: key → [lat, lng] */
   map: Record<string, [number, number]>;
+  /** Rich-text introduction (sanitised HTML) from the admin; without it one is composed from the tour's facts */
+  intro?: string;
 };
 
 export type NewsItem = {

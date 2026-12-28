@@ -52,11 +52,39 @@ const OPTIONS: sanitizeHtml.IOptions = {
   exclusiveFilter: (frame) => frame.tag === "img" && !frame.attribs.src,
 };
 
+// Page text (admin "Page content") may also use <h1>; articles already have one, their headline.
+const RICH_OPTIONS: sanitizeHtml.IOptions = {
+  ...OPTIONS,
+  allowedTags: [...(OPTIONS.allowedTags as string[]), "h1"],
+  allowedAttributes: { ...(OPTIONS.allowedAttributes as Record<string, string[]>), h1: ["style"] },
+  allowedStyles: { ...OPTIONS.allowedStyles, h1: ALIGN },
+  transformTags: Object.fromEntries(Object.entries(OPTIONS.transformTags ?? {}).filter(([tag]) => tag !== "h1")),
+};
+
+const INLINE_TAGS = ["strong", "em", "u", "s", "a", "br"];
+
+/** One heading or paragraph (`block`), or just the words inside it: no lists, images or tables. */
+export function sanitizeInlineHtml(html: string, block: boolean): string {
+  return sanitizeHtml(html, {
+    ...RICH_OPTIONS,
+    allowedTags: block ? [...INLINE_TAGS, "h1", "h2", "h3", "h4", "p"] : INLINE_TAGS,
+    allowedAttributes: { a: ["href", "target", "rel"] },
+  }).trim();
+}
+
+export function sanitizeRichHtml(html: string): string {
+  return sanitizeHtml(html, RICH_OPTIONS).trim();
+}
+
 export function sanitizeArticleHtml(html: string): string {
   return sanitizeHtml(html, OPTIONS).trim();
 }
 
+const wrapTables = (html: string) => html.replace(/<table\b/g, '<div class="table-wrap"><table').replace(/<\/table>/g, "</table></div>");
+
+export const renderRichHtml = (html: string) => wrapTables(sanitizeRichHtml(html));
+
 /** Clean HTML for the public page; wide tables scroll sideways on phones instead of overflowing. */
 export function renderArticleHtml(html: string): string {
-  return sanitizeArticleHtml(html).replace(/<table\b/g, '<div class="table-wrap"><table').replace(/<\/table>/g, "</table></div>");
+  return wrapTables(sanitizeArticleHtml(html));
 }

@@ -1,7 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
-import { BarChart3, ExternalLink, Images, Inbox, LayoutDashboard, LogOut, Map, Newspaper, SearchCheck } from "lucide-react";
+import { BarChart3, ExternalLink, FileText, Images, Inbox, LayoutDashboard, LogOut, Map, Newspaper, SearchCheck } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { logout } from "@/app/admin/actions";
@@ -13,6 +13,7 @@ const NAV = [
   { href: "/admin/enquiries", label: "Enquiries", icon: Inbox },
   { href: "/admin/tours", label: "Tours & prices", icon: Map },
   { href: "/admin/news", label: "Travel news", icon: Newspaper },
+  { href: "/admin/content", label: "Page content", icon: FileText },
   { href: "/admin/seo", label: "SEO", icon: SearchCheck },
   { href: "/admin/images", label: "Images & alt text", icon: Images },
 ];

@@ -31,6 +31,8 @@ export type TourDraft = {
   itinerary: { title: string; attractions: string; overnight: string }[];
   tabs: { name: string; items: string }[];
   stops: Stop[];
+  /** Introduction as HTML from the rich-text editor; empty = composed from the tour's facts */
+  intro: string;
   published: boolean;
 };
 
@@ -51,6 +53,7 @@ export const emptyTour = (): TourDraft => ({
   itinerary: [{ title: "Arrival", attractions: "", overnight: "" }],
   tabs: ["Accommodation", "Transport", "Guide", "Additional Services", "Excludes"].map((name) => ({ name, items: "" })),
   stops: [{ ...AIRPORT }],
+  intro: "",
   published: true,
 });
 
@@ -85,6 +88,7 @@ export function tourToDraft(t: Tour, published = true): TourDraft {
     })),
     tabs: t.tabs.map((tab) => ({ name: tab.name, items: tab.items.join("\n") })),
     stops: Object.entries(t.map).map(([key, [lat, lng]]) => ({ name: placeName(key), lat: String(lat), lng: String(lng) })),
+    intro: t.intro ?? "",
     published,
   };
 }
@@ -167,6 +171,8 @@ export function draftToTour(d: TourDraft): Result<Tour> {
         .map((t) => ({ name: t.name.trim(), items: lines(t.items) }))
         .filter((t) => t.name && t.items.length),
       map,
+      // The Server Action sanitises `intro` before calling this.
+      ...(htmlToText(d.intro) || /<img\b/i.test(d.intro) ? { intro: d.intro.trim() } : {}),
     },
   };
 }
@@ -248,8 +254,14 @@ export function htmlToSummary(html: string) {
   return out;
 }
 
+/** HTML as one line of plain text. */
+export const htmlToText = (html: string) =>
+  decodeHtml(html.replace(/<\/?(?:strong|em|u|s|a)\b[^>]*>/g, "").replace(/<[^>]+>/g, " "))
+    .replace(/\s+/g, " ")
+    .trim();
+
 export const htmlWordCount = (html: string) => {
-  const text = decodeHtml(html.replace(/<[^>]+>/g, " ")).trim();
+  const text = htmlToText(html);
   return text ? text.split(/\s+/).length : 0;
 };
 

@@ -184,7 +184,8 @@ function Itinerary({ tour, expandAll }: { tour: Tour; expandAll: boolean | null 
   );
 }
 
-export function TourDetail({ tour }: { tour: Tour }) {
+/** `introHtml` is the cleaned HTML of `tour.intro`, prepared on the server. */
+export function TourDetail({ tour, introHtml }: { tour: Tour; introHtml?: string }) {
   const tabs = ["Itinerary", ...tour.tabs.map((t) => t.name)];
   const [tab, setTab] = useState(0);
   const [pax, setPax] = useState(1);
@@ -259,7 +260,7 @@ export function TourDetail({ tour }: { tour: Tour }) {
               </div>
             </div>
             <h3>Introduction</h3>
-            <p>{tourIntro(tour)}</p>
+            {introHtml ? <div className="post-content" dangerouslySetInnerHTML={{ __html: introHtml }} /> : <p>{tourIntro(tour)}</p>}
             {highlights.length > 0 && (
               <>
                 <h3>Highlights</h3>
