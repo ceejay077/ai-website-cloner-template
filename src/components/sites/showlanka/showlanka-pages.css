@@ -286,6 +286,22 @@
 .sl .post-single-container h4 { font-size: 16px; text-transform: uppercase; margin: 20px 0; }
 .sl .post-single-container .source-note { font-size: 14px; }
 
+/* Rich-text articles written in the admin editor */
+.sl .post-content h2 { font-size: 20px; line-height: 1.3; margin: 28px 0 12px; }
+.sl .post-content ol { padding-left: 2rem; }
+.sl .post-content li > p { margin: 0 0 4px; }
+.sl .post-content a { color: #0057a7; text-decoration: underline; }
+.sl .post-content img { display: block; max-width: 100%; height: auto; margin: 24px auto; border-radius: 8px; }
+.sl .post-content blockquote { margin: 20px 0; padding: 4px 0 4px 16px; border-left: 4px solid #04d9b6; color: #444; font-style: italic; }
+.sl .post-content hr { margin: 28px 0; border: 0; border-top: 1px solid #ddd; }
+.sl .post-content .table-wrap { margin: 20px 0; overflow-x: auto; }
+.sl .post-content table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.sl .post-content th,
+.sl .post-content td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; vertical-align: top; }
+.sl .post-content th { background: #f4f6f8; font-weight: 600; }
+.sl .post-content th p,
+.sl .post-content td p { margin: 0; }
+
 .sl .tour-details-container {
   display: flex;
   flex-direction: column;

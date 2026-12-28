@@ -181,6 +181,7 @@ export type NewsDraft = {
   card: string;
   hero: string;
   video: string;
+  /** Article as HTML from the rich-text editor */
   body: string;
   published: boolean;
   /** Built-in posts summarise an article on showlanka.com and link to it */
@@ -214,11 +215,43 @@ export function newsToDraft(n: NewsItem, published = true): NewsDraft {
     card: n.card,
     hero: n.hero,
     video: n.video ?? "",
-    body: n.summary.join("\n\n"),
+    body: n.html ?? summaryToHtml(n.summary),
     published,
     linkOriginal: !n.standalone,
   };
 }
+
+const escapeHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const decodeHtml = (s: string) =>
+  s
+    .replace(/&nbsp;|&#160;/g, " ")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&#x27;/g, "'")
+    .replace(/&amp;/g, "&");
+
+/** Older plain-text posts ("## " marks a sub-heading) as editor HTML. */
+export function summaryToHtml(summary: string[]) {
+  return summary.map((p) => (p.startsWith("## ") ? `<h2>${escapeHtml(p.slice(3))}</h2>` : `<p>${escapeHtml(p)}</p>`)).join("");
+}
+
+/** Headings ("## …") and paragraphs of article HTML as plain text, e.g. for the meta description. */
+export function htmlToSummary(html: string) {
+  const out: string[] = [];
+  for (const m of html.matchAll(/<(h[1-6]|p)\b[^>]*>([\s\S]*?)<\/\1>/gi)) {
+    const text = decodeHtml(m[2].replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, ""))
+      .replace(/\s+/g, " ")
+      .trim();
+    if (text) out.push(m[1].toLowerCase() === "p" ? text : `## ${text}`);
+  }
+  return out;
+}
+
+export const htmlWordCount = (html: string) => {
+  const text = decodeHtml(html.replace(/<[^>]+>/g, " ")).trim();
+  return text ? text.split(/\s+/).length : 0;
+};
 
 /** Accepts a YouTube ID or any youtube.com / youtu.be link. */
 export function youtubeId(input: string) {
@@ -236,15 +269,14 @@ export function draftToNews(d: NewsDraft): Result<NewsItem> {
   const [y, m, day] = d.date.split("-").map(Number);
   const date = y && m && day ? new Date(y, m - 1, day) : null;
   const video = youtubeId(d.video);
-  const paragraphs = d.body
-    .split(/\r?\n\s*\r?\n/)
-    .map((p) => p.replace(/\s*\r?\n\s*/g, " ").trim())
-    .filter(Boolean);
+  // The Server Action sanitises `body` before calling this.
+  const html = d.body.trim();
+  const summary = htmlToSummary(html);
   if (!title) errors.push("Give the article a headline.");
   if (!slug) errors.push("The web address (slug) is empty.");
   if (!date || Number.isNaN(date.getTime())) errors.push("Pick a publish date.");
   if (video === null) errors.push("The video must be a YouTube link or video ID.");
-  if (!paragraphs.length) errors.push("Write the article text.");
+  if (!htmlWordCount(html) && !/<img\b/i.test(html)) errors.push("Write the article text.");
   if (!d.hero.trim() && !video) errors.push("Add a main image or a YouTube video.");
   if (errors.length || !date) return { ok: false, errors };
   return {
@@ -256,7 +288,8 @@ export function draftToNews(d: NewsDraft): Result<NewsItem> {
       card: d.card.trim(),
       hero: d.hero.trim(),
       ...(video ? { video } : {}),
-      summary: paragraphs,
+      summary,
+      html,
       ...(d.linkOriginal ? {} : { standalone: true }),
     },
   };

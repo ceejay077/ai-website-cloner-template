@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { draftToNews, draftToTour, type NewsDraft, type TourDraft } from "@/components/admin/models";
+import { sanitizeArticleHtml } from "@/lib/article-html";
 import { adminNews, adminTours, builtinNewsItem, builtinTour, isBuiltinNews, isBuiltinTour, slugInUse } from "@/lib/server/content";
 import { check } from "@/lib/server/db";
 import { deleteEnquiry, ENQUIRY_STATUSES, setEnquiryStatus, type EnquiryStatus } from "@/lib/server/enquiries";
@@ -143,7 +144,7 @@ export async function saveNews(_prev: FormState, formData: FormData): Promise<Fo
   const original = String(formData.get("original") ?? "");
   const builtin = !!original && isBuiltinNews(original);
   // Only built-in posts can link to an original article on showlanka.com.
-  const result = draftToNews({ ...draft, linkOriginal: builtin && draft.linkOriginal });
+  const result = draftToNews({ ...draft, body: sanitizeArticleHtml(String(draft.body ?? "")), linkOriginal: builtin && draft.linkOriginal });
   if (!result.ok) return { errors: result.errors };
   const item = result.value;
 

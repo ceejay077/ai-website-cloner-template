@@ -1,11 +1,12 @@
 "use client";
 
-import { Heading2, LoaderCircle } from "lucide-react";
-import { useActionState, useEffect, useRef, useState } from "react";
+import { LoaderCircle } from "lucide-react";
+import { useActionState, useEffect, useState } from "react";
 import { saveNews } from "@/app/admin/actions";
 import { cn } from "@/lib/utils";
 import { ImageField } from "./image-field";
-import { slugify, youtubeId, type NewsDraft } from "./models";
+import { htmlWordCount, slugify, youtubeId, type NewsDraft } from "./models";
+import { RichTextEditor } from "./rich-text-editor";
 import { buttonClass, Card, Field, inputClass } from "./ui";
 
 export function NewsForm({ initial, original, builtin }: { initial: NewsDraft; original: string; builtin: boolean }) {
@@ -13,7 +14,6 @@ export function NewsForm({ initial, original, builtin }: { initial: NewsDraft; o
   const [slugTouched, setSlugTouched] = useState(!!original);
   const [dirty, setDirty] = useState(false);
   const [state, action, pending] = useActionState(saveNews, undefined);
-  const body = useRef<HTMLTextAreaElement>(null);
 
   const set = <K extends keyof NewsDraft>(key: K, value: NewsDraft[K]) => {
     setDirty(true);
@@ -27,24 +27,8 @@ export function NewsForm({ initial, original, builtin }: { initial: NewsDraft; o
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty, pending]);
 
-  /** Start a "## " sub-heading paragraph at the cursor. */
-  const insertHeading = () => {
-    const el = body.current;
-    if (!el) return;
-    const { selectionStart: s, selectionEnd: e, value } = el;
-    const before = value.slice(0, s).replace(/\s*$/, "");
-    const selected = value.slice(s, e) || "Sub-heading";
-    const next = `${before}${before ? "\n\n" : ""}## ${selected}\n\n${value.slice(e).replace(/^\s*/, "")}`;
-    set("body", next);
-    requestAnimationFrame(() => {
-      el.focus();
-      const at = before.length + (before ? 2 : 0) + 3;
-      el.setSelectionRange(at, at + selected.length);
-    });
-  };
-
   const video = youtubeId(d.video);
-  const words = d.body.trim() ? d.body.trim().split(/\s+/).length : 0;
+  const words = htmlWordCount(d.body);
 
   return (
     <form action={action} className="space-y-6 pb-24">
@@ -79,24 +63,12 @@ export function NewsForm({ initial, original, builtin }: { initial: NewsDraft; o
                 />
               </Field>
               <div>
-                <div className="mb-1.5 flex items-center justify-between">
-                  <label htmlFor="news-body" className="text-sm font-medium text-slate-700">
-                    Article
-                  </label>
-                  <button type="button" onClick={insertHeading} className={buttonClass.ghost}>
-                    <Heading2 className="size-4" /> Sub-heading
-                  </button>
-                </div>
-                <textarea
-                  id="news-body"
-                  ref={body}
-                  className={cn(inputClass, "min-h-96 leading-relaxed")}
-                  value={d.body}
-                  onChange={(e) => set("body", e.target.value)}
-                  placeholder={"Write the news here.\n\nLeave an empty line between paragraphs.\n\n## A line starting with ## becomes a sub-heading"}
-                />
+                <label htmlFor="news-body" className="mb-1.5 block text-sm font-medium text-slate-700">
+                  Article
+                </label>
+                <RichTextEditor id="news-body" value={d.body} onChange={(html) => set("body", html)} placeholder="Write the news here…" />
                 <p className="mt-1 text-xs text-slate-500">
-                  Leave an empty line between paragraphs. Start a line with “## ” for a sub-heading. {words} words.
+                  Drag, drop or paste images straight into the text. Select an image to add its alt text. {words} words.
                 </p>
               </div>
             </div>

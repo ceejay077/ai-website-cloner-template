@@ -1,3 +1,4 @@
+import { renderArticleHtml } from "@/lib/article-html";
 import type { NewsItem } from "./content/types";
 import { SOURCE } from "./data";
 import { upload } from "./site-link";
@@ -27,9 +28,13 @@ export function NewsDetail({ item }: { item: NewsItem }) {
               />
             </div>
           )}
-          {item.summary.map((p, i) =>
-            // Admin-written posts mark sub-headings with a leading "## ".
-            p.startsWith("## ") ? <h3 key={i}>{p.slice(3)}</h3> : <p key={i}>{p}</p>,
+          {item.html ? (
+            <div className="post-content" dangerouslySetInnerHTML={{ __html: renderArticleHtml(item.html) }} />
+          ) : (
+            item.summary.map((p, i) =>
+              // Older admin-written posts mark sub-headings with a leading "## ".
+              p.startsWith("## ") ? <h3 key={i}>{p.slice(3)}</h3> : <p key={i}>{p}</p>,
+            )
           )}
           {!item.standalone && (
             <p className="source-note">

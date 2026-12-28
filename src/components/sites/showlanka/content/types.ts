@@ -41,6 +41,8 @@ export type NewsItem = {
   video?: string;
   /** Short summary written for the clone; the original article is linked */
   summary: string[];
+  /** Rich-text article body (sanitised HTML) from the admin editor; rendered instead of `summary` */
+  html?: string;
   /** Written in the admin: `summary` is the whole article, so no link to showlanka.com */
   standalone?: boolean;
 };
