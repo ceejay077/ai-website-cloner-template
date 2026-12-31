@@ -16,6 +16,7 @@ import {
   toursPage,
   type Hero,
 } from "./pages";
+import { toursByLength, toursByStyle, toursFaq } from "./tours-guide";
 import { heroWords, packages } from "../data";
 
 /**
@@ -127,6 +128,12 @@ export const contentPages: ContentPage[] = [
       ...heroText("tours", toursPage.hero),
       text("tours.title", "Heading", "h2", toursPage.heading),
       html("tours.intro", "Introduction", "rich", el("p", toursPage.intro)),
+      text("tours.length.title", "Below the list: tours by length, heading", "h2", "Sri Lanka Tour Packages by Trip Length"),
+      html("tours.length.body", "Below the list: tours by length", "rich", toursByLength),
+      text("tours.style.title", "Below the list: tours by style, heading", "h2", "Choose by Travel Style"),
+      html("tours.style.body", "Below the list: tours by style", "rich", toursByStyle),
+      text("tours.faq.title", "Below the list: questions, heading", "h2", "Tour Package Questions"),
+      html("tours.faq.body", "Below the list: questions and answers", "rich", toursFaq),
       text("tours.similar.kicker", "Every tour page: similar tours, small heading", "p", "Are you interested our above package?"),
       text("tours.similar.title", "Every tour page: similar tours, heading", "h2", "Similar Tour Packages"),
     ],

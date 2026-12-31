@@ -24,6 +24,16 @@ export default async function ToursPage() {
       <Suspense>
         <ToursList tours={tours} />
       </Suspense>
+      <section className="flex subpage-content">
+        <div className="container">
+          {["length", "style", "faq"].map((part) => (
+            <article key={part}>
+              <Editable id={`tours.${part}.title`} className="section-title" />
+              <Editable id={`tours.${part}.body`} />
+            </article>
+          ))}
+        </div>
+      </section>
       <BonanzaPopup />
     </>
   );

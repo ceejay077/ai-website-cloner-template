@@ -17,7 +17,7 @@ export const toursPage = {
   } satisfies Hero,
   heading: "Custom Sri Lanka Tour Packages",
   intro:
-    "Browse our private and small-group itineraries across Sri Lanka — beaches, ancient cities, tea country, wildlife parks and rainforest. Filter by tour type, length or travel month, then open any package for the day-by-day plan, prices and route map.",
+    "Compare private and small-group Sri Lanka tour packages from 3 to 27 days, covering beaches, ancient cities, tea country, wildlife parks and rainforest. Filter by tour type, length or travel month, then open any package for the day-by-day plan, prices and route map. Each one can be adjusted to your dates and pace.",
   categories: [
     { value: "year", label: "All Year" },
     { value: "family", label: "family" },
