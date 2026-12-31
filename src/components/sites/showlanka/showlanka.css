@@ -470,7 +470,12 @@
   font-weight: 800;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 2px 6px rgba(0, 0, 0, 0.85), 0 6px 24px rgba(0, 0, 0, 0.6);
 }
-.sl .overlay-tagline .hero-prefix { white-space: nowrap; }
+/* The <h1>: takes its look from .hero-title */
+.sl .overlay-tagline .hero-prefix {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+}
 .sl .overlay-tagline .hero-subtitle {
   margin: 0;
   max-width: 640px;

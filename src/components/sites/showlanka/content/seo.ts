@@ -10,10 +10,9 @@ export const STATIC_SEO: ({ path: string; label: string } & SeoText)[] = [
   {
     path: "/",
     label: "Home",
-    title:
-      "Upto 18% OFF Sri Lanka Holiday Packages | Plan Your Sri Lanka Holiday With Local Tour Experts: Private Tours, Custom Itineraries, Wildlife Safaris, Cultural Adventures and Beach Escapes for Every Traveler | Show Lanka Tours",
+    title: "Tour Operators in Sri Lanka | Show Lanka Tours, Since 2002",
     description:
-      "Show Lanka Tours: Top Tour Operators Sri Lanka. Experience customized tour packages, private guides, and exceptional service. Embark on a Sri Lankan adventure with us.",
+      "Local Sri Lanka tour operator since 2002. Private, family and small-group tours with your own chauffeur guide. Get a free custom itinerary.",
   },
   { path: "/sri-lanka-tours", label: "Sri Lanka tours", title: toursPage.seoTitle, description: toursPage.description },
   { path: "/about", label: "About", title: aboutPage.seoTitle, description: aboutPage.description },

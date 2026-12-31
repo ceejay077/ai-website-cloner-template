@@ -62,7 +62,7 @@ export const contentPages: ContentPage[] = [
     label: "Home",
     path: "/",
     blocks: [
-      inline("home.hero.prefix", "Header: title start", "Sri Lanka Tours:"),
+      inline("home.hero.prefix", "Header: main title (H1)", "Your Local Tour Operator in Sri Lanka Since 2002"),
       ...heroWords.map((w, i) => inline(`home.hero.word${i + 1}`, `Header: rotating title ${i + 1}`, w)),
       text(
         "home.hero.subtitle",
@@ -71,19 +71,14 @@ export const contentPages: ContentPage[] = [
         "Custom Sri Lanka holiday packages with expert local guides — beaches, wildlife, culture & adventure in one unforgettable trip.",
       ),
       text("home.intro.kicker", "Introduction: small heading", "p", "Explore Sri Lanka"),
-      text("home.intro.title", "Introduction: heading", "h2", "Discover Unmatched Sri Lanka Tours with Show Lanka Tours"),
+      text("home.intro.title", "Introduction: heading", "h2", "A Local Sri Lanka Tour Operator, Run by Its Founder"),
       html(
         "home.intro.body",
         "Introduction: text",
         "rich",
-        el(
-          "p",
-          "Welcome to Show Lanka Tours, the ultimate choice among tour operators in Sri Lanka. At Show Lanka Tours, we specialize in creating unforgettable Sri Lanka tour packages that are budget-friendly yet offer exceptional service and unparalleled value. As experienced tour guides and operators in Sri Lanka, we provide private guides and drivers at affordable rates, ensuring your journey aligns perfectly with your budget. Many claim to be leading tour operators in Sri Lanka, but our proven track record highlights why we truly stand out among tour operators in Sri Lanka.",
-        ) +
-          el(
-            "p",
-            "Are you ready to embark on your Sri Lankan adventure? Explore our diverse tour options and experience the beauty of Sri Lanka like never before. Partner with us for an enriching and hassle-free travel experience. We look forward to welcoming you to the wonders of Sri Lanka with Show Lanka Tours.",
-          ),
+        '<p>Show Lanka Tours is a local tour operator based in Minuwangoda, near Colombo airport. Janaka Wanniarachchi founded the company in 2002 after working as a tourist driver at the airport, and he still coordinates tours with our small team. <a href="/about">Read our story</a>.</p>' +
+          '<p>We run private, family and small-group tours, from a 4-day trip to Sigiriya, Kandy and Colombo to a 27-day tour of the whole island. On a private tour you travel with your own chauffeur guide, who meets you at the airport and stays with you until the final drop-off. See all our <a href="/sri-lanka-tours">Sri Lanka tour packages</a>.</p>' +
+          '<p>Booking locally means you deal directly with the people who plan your route, reserve your hotels and support you during the trip. Still comparing companies? Our guide explains <a href="/how-to-choose-a-sri-lanka-tour-operator">how to choose a Sri Lanka tour operator</a>.</p>',
       ),
       text("home.packages.kicker", "Tour packages: small heading", "p", "Your Gateway to Authentic Sri Lankan Adventures"),
       text("home.packages.title", "Tour packages: heading", "h2", "Tour Packages"),

@@ -14,13 +14,14 @@ const WORD_INTERVAL = 5000;
 
 type Props = {
   tourRadar: TourRadarSummary;
-  prefix: ReactNode;
-  /** Phrases that take turns after the prefix */
+  /** Text of the page's <h1> */
+  heading: ReactNode;
+  /** Phrases that take turns below the heading */
   words: ReactNode[];
   subtitle: ReactNode;
 };
 
-export function HeroSection({ tourRadar, prefix, words, subtitle }: Props) {
+export function HeroSection({ tourRadar, heading, words, subtitle }: Props) {
   const [slide, setSlide] = useState(0);
   // Number of word-rotation ticks. The source's first tick re-activates word 0,
   // so the first word stays up for two intervals.
@@ -50,8 +51,8 @@ export function HeroSection({ tourRadar, prefix, words, subtitle }: Props) {
             ))}
           </div>
           <div className="overlay-tagline">
-            <h1 className="hero-title">
-              <span className="hero-prefix">{prefix}</span>
+            <div className="hero-title">
+              <h1 className="hero-prefix">{heading}</h1>
               <span className="hero-rotating" aria-live="polite">
                 {words.map((word, i) => (
                   <span
@@ -62,7 +63,7 @@ export function HeroSection({ tourRadar, prefix, words, subtitle }: Props) {
                   </span>
                 ))}
               </span>
-            </h1>
+            </div>
             {subtitle}
             {/* Phones: the hero is too short for the form, so this jumps to the copy below it */}
             <a className="btn common-btn hero-enquiry-jump" href="#hero-enquiry">

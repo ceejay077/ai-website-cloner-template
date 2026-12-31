@@ -12,7 +12,7 @@ export async function ShowlankaHome() {
     <>
       <HeroSection
         tourRadar={tourRadar}
-        prefix={<Editable id="home.hero.prefix" />}
+        heading={<Editable id="home.hero.prefix" />}
         words={heroWords.map((w, i) => (
           <Editable key={w} id={`home.hero.word${i + 1}`} />
         ))}

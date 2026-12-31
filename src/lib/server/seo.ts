@@ -28,6 +28,7 @@ export async function pageMetadata(path: string, defaults: SeoText = staticSeo(p
     title,
     ...(description ? { description } : {}),
     openGraph: { title, ...(description ? { description } : {}), ...extra.openGraph },
+    twitter: { card: "summary_large_image", title, ...(description ? { description } : {}) },
   };
 }
 
