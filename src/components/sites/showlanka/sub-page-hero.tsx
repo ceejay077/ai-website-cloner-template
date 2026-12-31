@@ -3,7 +3,7 @@ import type { Hero } from "./content/pages";
 import { Editable } from "./editable";
 import { BreadcrumbJsonLd } from "./json-ld";
 import { SiteImg } from "./media";
-import { upload } from "./site-link";
+import { heroSrcSet, upload } from "./site-link";
 
 /** Full-width sub-page header image, optionally with the overlay title block. `page` is the content page id. */
 export function SubPageHero({ page, hero }: { page: string; hero: Hero }) {
@@ -11,7 +11,13 @@ export function SubPageHero({ page, hero }: { page: string; hero: Hero }) {
   return (
     <section className="flex carousel-content sub-page">
       {info && <BreadcrumbJsonLd trail={[{ name: info.label, path: info.path }]} />}
-      <SiteImg src={upload(hero.image)} alt={hero.alt} fetchPriority="high" />
+      <SiteImg
+        src={upload(hero.image)}
+        srcSet={heroSrcSet(upload(hero.image), 1920)}
+        sizes="(max-width: 991px) 100vw, max(100vw, 140vh)"
+        alt={hero.alt}
+        fetchPriority="high"
+      />
       {hero.title && (
         <>
           <div className="sub-page-hero-overlay" />

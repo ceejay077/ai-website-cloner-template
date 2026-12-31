@@ -453,6 +453,7 @@
   font-family: "Montserrat", "Segoe UI", sans-serif;
 }
 .sl .overlay-tagline .hero-title {
+  font-family: "Montserrat", sans-serif;
   display: flex;
   flex-direction: column;
   flex-wrap: wrap;
@@ -475,6 +476,7 @@
   margin: 0;
   font: inherit;
   letter-spacing: inherit;
+  text-wrap: balance;
 }
 .sl .overlay-tagline .hero-subtitle {
   margin: 0;
