@@ -49,7 +49,21 @@ export const tourSeo = (tour: Tour): SeoText => ({
   description: tourIntro(tour),
 });
 
+/** Search results cut longer descriptions off. */
+const MAX_DESCRIPTION = 155;
+
+/** Shortens text to whole sentences where one fits in a useful length, otherwise to whole words. */
+function clip(text: string, max = MAX_DESCRIPTION) {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const sentence = clean.slice(0, max + 1).match(/^.*[.!?](?=\s)/)?.[0];
+  if (sentence && sentence.length >= 70) return sentence;
+  const words = clean.slice(0, max).replace(/\s+\S*$/, "");
+  return `${words.replace(/[\s,;:.–—-]+$/, "")}…`;
+}
+
+/** The admin's SEO page can set a shorter title for a long headline, and its own description. */
 export const newsSeo = (item: NewsItem): SeoText => ({
-  title: `Sri Lanka Travel News: ${item.title}. Find Destination Updates, Holiday Ideas and Local Insights for Planning Your Island Trip | Show Lanka Tours`,
-  description: item.seoDescription ?? (item.summary.find((p) => !p.startsWith("## ")) ?? "").slice(0, 300),
+  title: `${item.title} | Show Lanka Tours`,
+  description: clip(item.seoDescription ?? item.summary.find((p) => !p.startsWith("## ")) ?? ""),
 });
