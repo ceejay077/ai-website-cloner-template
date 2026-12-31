@@ -66,14 +66,13 @@ export const coupons = [
 ];
 
 export const bonanzaPage = {
-  seoTitle:
-    "Discover Sri Lanka Holiday Deals and Sweet Bonanza Coupons | Save on Selected Experiences and Make Your Island Trip More Memorable | Show Lanka Tours",
+  seoTitle: "Sri Lanka Tour Deals & Coupons | Show Lanka Tours",
   description:
-    "Unlock amazing travel experiences with our exclusive Sweet Bonanza coupon! These special offers are designed to make your dream vacation more affordable and unforgettable. Don't miss out—redeem your Sweet Bonanza coupon today and start your journey to extraordinary destinations!",
-  hero: { image: "2024/05/Lotus_tower-scaled.jpg", alt: "Lotus tower Sri Lanka" } satisfies Hero,
-  heading: "Exclusive Sri Lanka Bonanza Deals",
+    "Save on selected Sri Lanka tours and experiences with current tour deals and coupons from Show Lanka Tours. Check the latest offers before you book.",
+  hero: { image: "2024/05/Lotus_tower-scaled.jpg", alt: "Lotus Tower in Colombo, Sri Lanka" } satisfies Hero,
+  heading: "Exclusive Sri Lanka Tour Deals",
   intro:
-    "Unlock amazing travel experiences with our exclusive Sweet Bonanza coupon! These special offers are designed to make your dream vacation more affordable and unforgettable. Don’t miss out—redeem your Sweet Bonanza coupon today and start your journey to extraordinary destinations!",
+    "Unlock amazing travel experiences with our exclusive tour deal coupons! These special offers are designed to make your dream vacation more affordable and unforgettable. Don’t miss out—redeem your coupon today and start your journey to extraordinary destinations!",
 };
 
 export const aboutPage = {
@@ -114,7 +113,7 @@ export const aboutPage = {
     {
       title: "Enhancing Customer Care & Benefits",
       icon: "smile" as const,
-      text: "Our help desk and ground team follow each trip from arrival to departure and step in quickly when something goes wrong. Confirmed private bookings also receive Sweet Bonanza vouchers worth $10 to $100.",
+      text: "Our help desk and ground team follow each trip from arrival to departure and step in quickly when something goes wrong. Confirmed private bookings also receive Tour Deals vouchers worth $10 to $100.",
     },
   ],
   b2b: {
@@ -300,7 +299,7 @@ export const termsPage = {
       ],
     },
     {
-      title: "9) Sweet Bonanza Coupons",
+      title: "9) Tour Deals Coupons",
       items: ["Confirmed private bookings receive one or two vouchers worth $10–$100, chosen by the company and emailed to you. Your guide helps redeem them for selected services."],
     },
     {

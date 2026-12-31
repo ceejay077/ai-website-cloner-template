@@ -45,3 +45,9 @@
   to = "/news-offers"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/sweet-bonanza"
+  to = "/sri-lanka-tour-deals"
+  status = 301
+  force = true

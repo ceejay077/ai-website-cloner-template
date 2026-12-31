@@ -125,7 +125,7 @@ export const footerMenus: { label: string; links: NavLink[] }[] = [
       { label: "Help desk", href: "/about#our-team" },
       { label: "Guides", href: "/meet-your-travel-gurus#our-guides" },
       { label: "Ground flow support", href: "/meet-your-travel-gurus#ground-support" },
-      { label: "Sweet Bonanza", href: "/sweet-bonanza" },
+      { label: "Tour Deals", href: "/sri-lanka-tour-deals" },
       { label: "Contact us", href: "/contact" },
     ],
   },

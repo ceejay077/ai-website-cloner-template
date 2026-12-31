@@ -232,8 +232,8 @@ export const contentPages: ContentPage[] = [
   },
   {
     id: "bonanza",
-    label: "Sweet bonanza",
-    path: "/sweet-bonanza",
+    label: "Tour deals",
+    path: "/sri-lanka-tour-deals",
     blocks: [
       ...heroText("bonanza", bonanzaPage.hero),
       text("bonanza.title", "Heading", "h1", bonanzaPage.heading),

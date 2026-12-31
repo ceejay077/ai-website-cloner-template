@@ -84,8 +84,8 @@ export async function adminMediaCatalog(): Promise<MediaGroup[]> {
     },
     { title: "News & offers page", slots: [hero(newsHero, "News: header")] },
     {
-      title: "Sweet bonanza page",
-      slots: [hero(bonanzaPage.hero, "Bonanza: header"), ...coupons.map((c, i) => ({ url: upload(c), alt: "Our coupons", where: `Coupon ${i + 1}` }))],
+      title: "Tour deals page",
+      slots: [hero(bonanzaPage.hero, "Tour deals: header"), ...coupons.map((c, i) => ({ url: upload(c), alt: "Our coupons", where: `Coupon ${i + 1}` }))],
     },
     { title: "FAQs page", slots: [hero(faqPage.hero, "FAQs: header")] },
     { title: "Contact page", slots: [hero(contactPage.hero, "Contact: header")] },

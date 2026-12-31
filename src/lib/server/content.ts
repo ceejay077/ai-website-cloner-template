@@ -25,7 +25,7 @@ const builtinNewsSlugs = new Set(builtinNews.map((n) => n.slug));
 /** First-level routes a tour or post slug must not shadow. */
 export const RESERVED_SLUGS = new Set([
   "about", "admin", "api", "contact", "faqs", "media", "meet-your-travel-gurus", "news-offers",
-  "real-traveler-stories", "sites", "sri-lanka-tours", "sweet-bonanza", "terms-and-conditions", "thank-you",
+  "real-traveler-stories", "sites", "sri-lanka-tour-deals", "sri-lanka-tours", "sweet-bonanza", "terms-and-conditions", "thank-you",
 ]);
 
 /** Posts merged into other pages. Their URLs redirect (netlify.toml), so they are not listed even while still published. */

@@ -28,7 +28,7 @@ export function BonanzaCarousel() {
   const loop = [...coupons, ...coupons];
 
   return (
-    <div className="bonanza-carousel three" aria-roledescription="carousel" aria-label="Sweet Bonanza coupons">
+    <div className="bonanza-carousel three" aria-roledescription="carousel" aria-label="Tour deal coupons">
       <div className="bonanza-track" style={{ transform: `translateX(-${(index * 100) / perView}%)` }}>
         {loop.map((src, i) => (
           <div key={i} aria-hidden={i < index || i >= index + perView}>
@@ -90,7 +90,7 @@ export function BonanzaPopup() {
         className={`bonanza-outer-container${state !== "hidden" ? " visible" : ""}${state === "fading" ? " fading" : ""}`}
         role="dialog"
         aria-modal="true"
-        aria-label="Sweet Bonanza offers"
+        aria-label="Tour deals"
         aria-hidden={state === "hidden"}
       >
         <div ref={boxRef} className={`bonanza-popup-container${state === "visible" ? " shake-animation" : ""}`}>
@@ -100,8 +100,8 @@ export function BonanzaPopup() {
           {state !== "hidden" && <BonanzaCarousel />}
         </div>
       </div>
-      <Link href="/sweet-bonanza" className="see-bonanza-btn">
-        Sweet Bonanza
+      <Link href="/sri-lanka-tour-deals" className="see-bonanza-btn">
+        Tour Deals
       </Link>
     </>
   );

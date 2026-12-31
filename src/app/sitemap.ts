@@ -4,7 +4,7 @@ import { siteUrl } from "@/lib/site-url";
 
 const pages = [
   "", "/sri-lanka-tours", "/about", "/meet-your-travel-gurus", "/real-traveler-stories",
-  "/news-offers", "/sweet-bonanza", "/faqs", "/contact", "/terms-and-conditions",
+  "/news-offers", "/sri-lanka-tour-deals", "/faqs", "/contact", "/terms-and-conditions",
 ];
 
 // getTours/getNews are request-time, so tours and posts published in the admin are listed at once.

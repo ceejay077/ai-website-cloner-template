@@ -25,7 +25,7 @@ export const STATIC_SEO: ({ path: string; label: string } & SeoText)[] = [
       "Sri Lanka Travel News and Holiday Offers: Local Insights, Seasonal Ideas and Practical Tips for Your Next Island Adventure | Show Lanka Tours",
     description: "Sri Lanka tourism news and travel updates from Show Lanka Tours.",
   },
-  { path: "/sweet-bonanza", label: "Sweet bonanza", title: bonanzaPage.seoTitle, description: bonanzaPage.description },
+  { path: "/sri-lanka-tour-deals", label: "Tour deals", title: bonanzaPage.seoTitle, description: bonanzaPage.description },
   { path: "/faqs", label: "FAQs", title: faqPage.seoTitle, description: faqPage.description },
   { path: "/contact", label: "Contact", title: contactPage.seoTitle, description: contactPage.description },
   { path: "/terms-and-conditions", label: "Terms and conditions", title: termsPage.seoTitle, description: termsPage.description },

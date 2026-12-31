@@ -5,9 +5,9 @@ import { Editable } from "@/components/sites/showlanka/editable";
 import { SubPageHero } from "@/components/sites/showlanka/sub-page-hero";
 import { pageMetadata } from "@/lib/server/seo";
 
-export const generateMetadata = (): Promise<Metadata> => pageMetadata("/sweet-bonanza");
+export const generateMetadata = (): Promise<Metadata> => pageMetadata("/sri-lanka-tour-deals");
 
-export default function SweetBonanzaPage() {
+export default function TourDealsPage() {
   return (
     <>
       <SubPageHero page="bonanza" hero={bonanzaPage.hero} />
