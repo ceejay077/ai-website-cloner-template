@@ -4,6 +4,7 @@ import { BonanzaPopup } from "@/components/sites/showlanka/bonanza";
 import { NewsDetail } from "@/components/sites/showlanka/news-detail";
 import { newsSeo, tourSeo } from "@/components/sites/showlanka/content/seo";
 import { Editable } from "@/components/sites/showlanka/editable";
+import { BreadcrumbJsonLd } from "@/components/sites/showlanka/json-ld";
 import { PackageCard } from "@/components/sites/showlanka/subpage-parts";
 import { TourDetail } from "@/components/sites/showlanka/tour-detail";
 import { renderRichHtml } from "@/lib/article-html";
@@ -32,6 +33,7 @@ export default async function SlugPage({ params }: Params) {
     const similar = (await getTours()).filter((t) => t.categories.includes("private"));
     return (
       <>
+        <BreadcrumbJsonLd trail={[{ name: "Sri Lanka tours", path: "/sri-lanka-tours" }, { name: tour.title, path: `/${tour.slug}` }]} />
         <TourDetail tour={tour} introHtml={tour.intro ? renderRichHtml(tour.intro) : undefined} />
         <section className="packages-list similar-post-container">
           <div className="container-fluid">

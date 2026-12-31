@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Show Lanka Tours | Plan Your Sri Lanka Holiday With Local Travel Experts",
-  description: "Pixel-perfect website clone",
+  description: "Local Sri Lanka tour operator since 2002. Private, family and small-group tours with your own chauffeur guide.",
 };
 
 export default function RootLayout({

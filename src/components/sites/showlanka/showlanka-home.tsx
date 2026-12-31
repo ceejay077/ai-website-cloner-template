@@ -2,6 +2,7 @@ import { heroWords } from "./data";
 import { Editable } from "./editable";
 import { HeroSection } from "./hero-section";
 import { HomeIntro, PackagesSection, WhySection } from "./home-sections";
+import { TravelAgencyJsonLd } from "./json-ld";
 import { ReviewSection } from "./review-section";
 import { TourOfTheMonth } from "./tour-of-the-month";
 import { getTourRadarSummary } from "./tourradar";
@@ -10,6 +11,7 @@ export async function ShowlankaHome() {
   const tourRadar = await getTourRadarSummary();
   return (
     <>
+      <TravelAgencyJsonLd />
       <HeroSection
         tourRadar={tourRadar}
         heading={<Editable id="home.hero.prefix" />}

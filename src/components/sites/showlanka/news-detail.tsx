@@ -1,5 +1,6 @@
 import { renderArticleHtml } from "@/lib/article-html";
 import type { NewsItem } from "./content/types";
+import { ArticleJsonLd, BreadcrumbJsonLd } from "./json-ld";
 import { upload } from "./site-link";
 import { SiteImg } from "./media";
 
@@ -7,6 +8,8 @@ import { SiteImg } from "./media";
 export function NewsDetail({ item }: { item: NewsItem }) {
   return (
     <article className="post-page-content">
+      <ArticleJsonLd item={item} />
+      <BreadcrumbJsonLd trail={[{ name: "Travel news", path: "/news-offers" }, { name: item.title, path: `/${item.slug}` }]} />
       {item.hero && (
         <div className="post-image-container">
           <SiteImg src={upload(item.hero)} alt={item.title} className="active" />

@@ -12,6 +12,7 @@ export const operatorGuide: NewsItem = {
   hero: "2024/07/Manoj-7-640x360.jpg",
   seoDescription:
     "Check an SLTDA registration, verify your guide's licence, read a quote line by line and spot red flags before you book a Sri Lanka tour operator.",
+  author: "Janaka Wanniarachchi",
   summary: [],
   html: `
 <p>Most visitors on a private tour of Sri Lanka see the island the same way: in a car with a chauffeur guide, on a route put together by a local company. Many quotes look alike at first. The differences show up later, in a hotel you did not expect, extra kilometers on the final bill or a driver who was never licensed to guide.</p>

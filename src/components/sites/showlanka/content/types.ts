@@ -45,6 +45,8 @@ export type NewsItem = {
   summary: string[];
   /** Rich-text article body (sanitised HTML) from the admin editor; rendered instead of `summary` */
   html?: string;
+  /** Person credited in the text; without one the company is the author */
+  author?: string;
   /** Meta description; without it one is cut from the first paragraph */
   seoDescription?: string;
 };
