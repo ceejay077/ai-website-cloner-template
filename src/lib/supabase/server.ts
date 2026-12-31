@@ -16,8 +16,10 @@ function config() {
 
 /** Client acting as the signed-in admin (session from cookies). For admin pages, Server Actions and route handlers. */
 export async function createClient() {
-  const { url, key } = config();
+  // Read cookies first: this marks the page as per-request, so a build without the Supabase
+  // variables (e.g. a deploy preview) does not try to prerender admin pages and fail.
   const cookieStore = await cookies();
+  const { url, key } = config();
   return createServerClient(url, key, {
     cookies: {
       getAll() {
