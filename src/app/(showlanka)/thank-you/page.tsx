@@ -39,7 +39,7 @@ export default function ThankYouPage() {
               <ul>
                 <li>
                   <a href="tel:+94779144664">
-                    <Phone aria-hidden="true" size={16} /> 0094 779 144664
+                    <Phone aria-hidden="true" size={16} /> +94 779 144 664
                   </a>
                 </li>
                 <li>

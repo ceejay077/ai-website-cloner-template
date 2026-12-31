@@ -130,7 +130,7 @@ export const team = [
 ];
 
 export const teamIntro =
-  "A tour coordinator will get in touch soon after you send a request. For anything urgent, message us on WhatsApp at +94 77 914 4664.";
+  "A tour coordinator will get in touch soon after you send a request. For anything urgent, message us on WhatsApp at +94 779 144 664.";
 
 export const gurusPage = {
   seoTitle:
