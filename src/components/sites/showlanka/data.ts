@@ -1,4 +1,3 @@
-export const SOURCE = "https://www.showlanka.com";
 export const ASSETS = "/sites/showlanka";
 
 export type NavLink = { label: string; href: string; external?: boolean };

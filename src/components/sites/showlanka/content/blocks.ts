@@ -16,7 +16,7 @@ import {
   toursPage,
   type Hero,
 } from "./pages";
-import { heroWords, packages, SOURCE } from "../data";
+import { heroWords, packages } from "../data";
 
 /**
  * text:   one heading or paragraph; the admin picks the tag (H1–H4 or P)
@@ -138,7 +138,13 @@ export const contentPages: ContentPage[] = [
     blocks: [
       ...heroText("about", aboutPage.hero),
       text("about.title", "Heading", "h2", aboutPage.heading),
-      html("about.intro", "Introduction", "rich", el("p", aboutPage.intro)),
+      html(
+        "about.intro",
+        "Introduction",
+        "rich",
+        el("p", aboutPage.intro) +
+          '<p>Comparing companies? Read our guide on <a href="/how-to-choose-a-sri-lanka-tour-operator">how to choose a Sri Lanka tour operator</a>.</p>',
+      ),
       text("about.story.heading", "Our story: heading", "h2", "Our Story"),
       text("about.story.title", "Our story: title", "h3", aboutPage.story.title),
       html("about.story.body", "Our story: text", "rich", aboutPage.story.paragraphs.map((p) => el("p", p)).join("")),
@@ -276,7 +282,7 @@ export const contentPages: ContentPage[] = [
         "terms.note",
         "Note above the terms",
         "text",
-        `<p>${esc(termsPage.note)} <a href="${SOURCE}/terms-and-conditions/" target="_blank" rel="noopener noreferrer">Read the full terms</a>.</p>`,
+        `<p>${esc(termsPage.note)} <a href="/terms-and-conditions">Read the full terms</a>.</p>`,
       ),
       html(
         "terms.body",

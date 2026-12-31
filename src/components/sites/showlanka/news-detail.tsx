@@ -1,10 +1,9 @@
 import { renderArticleHtml } from "@/lib/article-html";
 import type { NewsItem } from "./content/types";
-import { SOURCE } from "./data";
 import { upload } from "./site-link";
 import { SiteImg } from "./media";
 
-/** Single news post. Shows a summary and links to the full article on showlanka.com. */
+/** Single news post. Shows the rich-text body, or the short summary. */
 export function NewsDetail({ item }: { item: NewsItem }) {
   return (
     <article className="post-page-content">
@@ -35,13 +34,6 @@ export function NewsDetail({ item }: { item: NewsItem }) {
               // Older admin-written posts mark sub-headings with a leading "## ".
               p.startsWith("## ") ? <h3 key={i}>{p.slice(3)}</h3> : <p key={i}>{p}</p>,
             )
-          )}
-          {!item.standalone && (
-            <p className="source-note">
-              <a href={`${SOURCE}/${item.slug}/`} target="_blank" rel="noopener">
-                Read the full article on showlanka.com
-              </a>
-            </p>
           )}
         </div>
       </div>
