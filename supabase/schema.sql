@@ -4,7 +4,7 @@
 --
 -- Security model
 --   * Row Level Security is on for every table.
---   * Visitors (anon key) can only READ published tours/news, SEO overrides and image overrides,
+--   * Visitors (anon key) can only READ published tours/news, SEO, page text and image overrides,
 --     and can only WRITE through the submit_enquiry / record_pageview functions below.
 --   * Admins are Supabase Auth users listed in public.admin_users; they can read and write everything.
 
@@ -147,6 +147,21 @@ drop policy if exists "public reads seo" on public.page_seo;
 create policy "public reads seo" on public.page_seo for select to anon, authenticated using (true);
 drop policy if exists "admins manage seo" on public.page_seo;
 create policy "admins manage seo" on public.page_seo
+  for all to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
+
+-- ---------------------------------------------------------------- page content (headings and text)
+
+create table if not exists public.page_content (
+  id text primary key,            -- block id from src/components/sites/showlanka/content/blocks.ts
+  html text not null default '',  -- sanitised HTML; empty = the text is hidden on the website
+  updated_at timestamptz not null default now()
+);
+alter table public.page_content enable row level security;
+
+drop policy if exists "public reads page content" on public.page_content;
+create policy "public reads page content" on public.page_content for select to anon, authenticated using (true);
+drop policy if exists "admins manage page content" on public.page_content;
+create policy "admins manage page content" on public.page_content
   for all to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
 
 -- ---------------------------------------------------------------- images (replacement + alt text)
@@ -294,8 +309,8 @@ $$;
 -- ---------------------------------------------------------------- grants
 
 grant usage on schema public to anon, authenticated;
-grant select on public.tours, public.news, public.page_seo, public.media to anon;
-grant select, insert, update, delete on public.tours, public.news, public.page_seo, public.media, public.enquiries to authenticated;
+grant select on public.tours, public.news, public.page_seo, public.page_content, public.media to anon;
+grant select, insert, update, delete on public.tours, public.news, public.page_seo, public.page_content, public.media, public.enquiries to authenticated;
 grant select on public.pageviews, public.admin_users to authenticated;
 
 revoke execute on function public.record_pageview(text, text, text, text, text, text, text, text, text, text) from public;

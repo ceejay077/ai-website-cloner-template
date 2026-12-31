@@ -7,6 +7,7 @@ import { months as MONTHS, toursPage } from "@/components/sites/showlanka/conten
 import { cn } from "@/lib/utils";
 import { GalleryField, ImageField } from "./image-field";
 import { draftToTour, slugify, type TourDraft } from "./models";
+import { RichTextEditor } from "./rich-text-editor";
 import { buttonClass, Card, Field, inputClass } from "./ui";
 
 type Props = {
@@ -176,6 +177,11 @@ export function TourForm({ initial, original, builtin, places }: Props) {
             <p className="mt-1 text-xs text-slate-500">None selected means the tour shows for every month.</p>
           </div>
         </div>
+      </Card>
+
+      <Card title="Introduction">
+        <RichTextEditor id="tour-intro" label="Introduction" mode="rich" value={d.intro} onChange={(html) => set("intro", html)} placeholder="Write an introduction…" />
+        <p className="mt-1 text-xs text-slate-500">Shown under “Introduction” on the tour page. Leave empty to use a short text made from the duration and route.</p>
       </Card>
 
       <Card title="Images">

@@ -25,8 +25,11 @@ const builtinNewsSlugs = new Set(builtinNews.map((n) => n.slug));
 /** First-level routes a tour or post slug must not shadow. */
 export const RESERVED_SLUGS = new Set([
   "about", "admin", "api", "contact", "faqs", "media", "meet-your-travel-gurus", "news-offers",
-  "real-traveler-stories", "sites", "sri-lanka-tours", "sweet-bonanza", "terms-and-conditions", "thank-you",
+  "real-traveler-stories", "sites", "sri-lanka-tour-deals", "sri-lanka-tours", "sweet-bonanza", "terms-and-conditions", "thank-you",
 ]);
+
+/** Posts merged into other pages. Their URLs redirect (netlify.toml), so they are not listed even while still published. */
+const RETIRED_SLUGS = new Set(["tour-operators-in-sri-lanka", "best-sri-lanka-tour-operators-in-2027"]);
 
 const COLUMNS = "slug, data, published, created_at, updated_at";
 
@@ -102,7 +105,7 @@ export async function getTours(): Promise<Tour[]> {
 
 export async function getNews(): Promise<NewsItem[]> {
   await connection();
-  return (await publicContent()).news.filter((e) => e.published).map((e) => e.item);
+  return (await publicContent()).news.filter((e) => e.published && !RETIRED_SLUGS.has(e.item.slug)).map((e) => e.item);
 }
 
 export async function getTour(slug: string) {

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { aboutPage } from "@/components/sites/showlanka/content/pages";
 import { HandshakeIcon, HikingIcon, SmileIcon } from "@/components/sites/showlanka/icons";
 import { upload } from "@/components/sites/showlanka/site-link";
-import { SubPageHero } from "@/components/sites/showlanka/subpage-parts";
+import { Editable } from "@/components/sites/showlanka/editable";
+import { SubPageHero } from "@/components/sites/showlanka/sub-page-hero";
 import { TeamSection } from "@/components/sites/showlanka/team-cards";
 import { pageMetadata } from "@/lib/server/seo";
 import { BgImage } from "@/components/sites/showlanka/media";
@@ -19,24 +20,22 @@ export default function AboutPage() {
   const { story } = aboutPage;
   return (
     <>
-      <SubPageHero hero={aboutPage.hero} />
+      <SubPageHero page="about" hero={aboutPage.hero} />
       <section className="flex subpage-content">
         <div className="container">
-          <h2 className="sub-page-title border-after">{aboutPage.heading}</h2>
-          <p>{aboutPage.intro}</p>
+          <Editable id="about.title" className="sub-page-title border-after" />
+          <Editable id="about.intro" />
         </div>
       </section>
       <section className="story-container">
         <div className="container">
-          <h2 className="section-title">Our Story</h2>
+          <Editable id="about.story.heading" className="section-title" />
           <article className="col-12 twothirdcol-container">
             <div className="row twocol-inner flex flex-1">
               <BgImage className="col-lg-4 col-12 bg-image-container" label={story.title} url={upload(story.image)} />
               <div className="col-lg-8 col-12 text-content">
-                <h3>{story.title}</h3>
-                {story.paragraphs.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
+                <Editable id="about.story.title" />
+                <Editable id="about.story.body" />
               </div>
             </div>
           </article>
@@ -44,24 +43,16 @@ export default function AboutPage() {
       </section>
       <section className="about-vision">
         <div className="container">
-          <p className="uppercase-subtitle border-after">Expanding Horizons with Unique Adventures</p>
-          <h2 className="section-title">Our Vision for the Future</h2>
+          <Editable id="about.vision.kicker" className="uppercase-subtitle border-after" />
+          <Editable id="about.vision.title" className="section-title" />
           <div className="row bordered-posts">
             {aboutPage.vision.map((v) => (
               <article key={v.title} className="col-lg-4 col-12 threecol-container">
                 <div className="row threecol-inner flex flex-1">
                   <div className="col-12 text-content">
-                    <h3>{v.title}</h3>
+                    <Editable id={`about.vision.${v.icon}.title`} />
                     <span className={`icon-line ${visionIcons[v.icon].className}`}>{visionIcons[v.icon].icon}</span>
-                    <p>
-                      {v.text}
-                      {"email" in v && v.email && (
-                        <>
-                          {" "}
-                          <a href={`mailto:${v.email}`}>{v.email}</a>.
-                        </>
-                      )}
-                    </p>
+                    <Editable id={`about.vision.${v.icon}.text`} />
                   </div>
                 </div>
               </article>
@@ -74,11 +65,9 @@ export default function AboutPage() {
         <div className="container">
           <article className="fullpage-container">
             <div className="flex flex-col text-content">
-              <p className="uppercase-subtitle border-after">Building Lasting Partnerships for Success</p>
-              <h2 className="section-title">B2B Business</h2>
-              <p>
-                {aboutPage.b2b.text} <a href={`mailto:${aboutPage.b2b.email}`}>{aboutPage.b2b.email}</a>
-              </p>
+              <Editable id="about.b2b.kicker" className="uppercase-subtitle border-after" />
+              <Editable id="about.b2b.title" className="section-title" />
+              <Editable id="about.b2b.text" />
             </div>
           </article>
         </div>

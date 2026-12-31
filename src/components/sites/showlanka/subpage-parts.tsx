@@ -1,26 +1,7 @@
 import Link from "next/link";
-import type { Hero } from "./content/pages";
 import type { Tour } from "./content/types";
 import { upload } from "./site-link";
-import { BgImage, SiteImg } from "./media";
-
-/** Full-width sub-page header image, optionally with the overlay title block. */
-export function SubPageHero({ hero }: { hero: Hero }) {
-  return (
-    <section className="flex carousel-content sub-page">
-      <SiteImg src={upload(hero.image)} alt={hero.alt} fetchPriority="high" />
-      {hero.title && (
-        <>
-          <div className="sub-page-hero-overlay" />
-          <div className="sub-page-hero-content">
-            <h1 className="sub-page-hero-title">{hero.title}</h1>
-            {hero.subtitle && <h2 className="sub-page-hero-subtitle">{hero.subtitle}</h2>}
-          </div>
-        </>
-      )}
-    </section>
-  );
-}
+import { BgImage } from "./media";
 
 /** A short card blurb built from the tour's own facts. */
 export function tourBlurb(tour: Tour) {

@@ -1,12 +1,15 @@
+import { renderArticleHtml } from "@/lib/article-html";
 import type { NewsItem } from "./content/types";
-import { SOURCE } from "./data";
+import { ArticleJsonLd, BreadcrumbJsonLd } from "./json-ld";
 import { upload } from "./site-link";
 import { SiteImg } from "./media";
 
-/** Single news post. Shows a summary and links to the full article on showlanka.com. */
+/** Single news post. Shows the rich-text body, or the short summary. */
 export function NewsDetail({ item }: { item: NewsItem }) {
   return (
     <article className="post-page-content">
+      <ArticleJsonLd item={item} />
+      <BreadcrumbJsonLd trail={[{ name: "Travel news", path: "/news-offers" }, { name: item.title, path: `/${item.slug}` }]} />
       {item.hero && (
         <div className="post-image-container">
           <SiteImg src={upload(item.hero)} alt={item.title} className="active" />
@@ -27,16 +30,13 @@ export function NewsDetail({ item }: { item: NewsItem }) {
               />
             </div>
           )}
-          {item.summary.map((p, i) =>
-            // Admin-written posts mark sub-headings with a leading "## ".
-            p.startsWith("## ") ? <h3 key={i}>{p.slice(3)}</h3> : <p key={i}>{p}</p>,
-          )}
-          {!item.standalone && (
-            <p className="source-note">
-              <a href={`${SOURCE}/${item.slug}/`} target="_blank" rel="noopener">
-                Read the full article on showlanka.com
-              </a>
-            </p>
+          {item.html ? (
+            <div className="post-content" dangerouslySetInnerHTML={{ __html: renderArticleHtml(item.html) }} />
+          ) : (
+            item.summary.map((p, i) =>
+              // Older admin-written posts mark sub-headings with a leading "## ".
+              p.startsWith("## ") ? <h3 key={i}>{p.slice(3)}</h3> : <p key={i}>{p}</p>,
+            )
           )}
         </div>
       </div>

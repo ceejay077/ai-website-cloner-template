@@ -5,3 +5,49 @@
   # - SITE_URL is the public site address, which appears in every page, the sitemap and robots.txt.
   # - NEXT_PUBLIC_SUPABASE_URL / _PUBLISHABLE_KEY are public by design (Row Level Security protects the data).
   SECRETS_SCAN_OMIT_KEYS = "ENQUIRY_EMAIL_TO,ADMIN_TIMEZONE,SITE_URL,NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"
+
+# Permanent redirects. Netlify matches each rule with and without a trailing slash and applies it
+# before Next.js runs, so old URLs reach the new page in one step. Next.js does not read this file:
+# these do not work under `next dev` or `next start`.
+
+[[redirects]]
+  from = "/tour-operators-in-sri-lanka"
+  to = "/how-to-choose-a-sri-lanka-tour-operator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/best-sri-lanka-tour-operators-in-2027"
+  to = "/how-to-choose-a-sri-lanka-tour-operator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/winter-tours"
+  to = "/sri-lanka-tours?winter"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/category/packages/winter"
+  to = "/sri-lanka-tours?winter"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/category/packages/family"
+  to = "/sri-lanka-tours?family"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/category/news"
+  to = "/news-offers"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sweet-bonanza"
+  to = "/sri-lanka-tour-deals"
+  status = 301
+  force = true

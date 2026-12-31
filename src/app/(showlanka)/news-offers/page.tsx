@@ -4,7 +4,8 @@ import { newsHero } from "@/components/sites/showlanka/content/news";
 import { PlayIcon } from "@/components/sites/showlanka/icons";
 import { BgImage } from "@/components/sites/showlanka/media";
 import { upload } from "@/components/sites/showlanka/site-link";
-import { SubPageHero } from "@/components/sites/showlanka/subpage-parts";
+import { Editable } from "@/components/sites/showlanka/editable";
+import { SubPageHero } from "@/components/sites/showlanka/sub-page-hero";
 import { getNews } from "@/lib/server/content";
 import { pageMetadata } from "@/lib/server/seo";
 
@@ -14,10 +15,10 @@ export default async function NewsPage() {
   const news = await getNews();
   return (
     <>
-      <SubPageHero hero={newsHero} />
+      <SubPageHero page="news" hero={newsHero} />
       <section className="flex package-content">
         <div className="container">
-          <h2 className="sub-page-title border-after">Sri Lanka Travel News &amp; Updates</h2>
+          <Editable id="news.title" className="sub-page-title border-after" />
         </div>
       </section>
       <section className="packages-list">

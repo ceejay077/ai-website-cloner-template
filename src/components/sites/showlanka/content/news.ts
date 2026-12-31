@@ -1,16 +1,17 @@
+import { operatorGuide } from "./operator-guide";
 import type { NewsItem } from "./types";
 
 // Titles, dates and images mirror showlanka.com/news-offers. The source posts reprint
-// press articles in full; the clone carries a short original summary instead and links
-// to the post on showlanka.com for the complete text.
+// press articles in full; the clone carries a short original summary instead.
 export const newsHero = {
   image: "2024/06/134495_b96a2d15.jpg",
-  alt: "stilt fishing sri lanka",
+  alt: "Stilt fishermen in Sri Lanka",
   title: "Sri Lanka Travel News, Tips & Offers",
   subtitle: "Stay Updated on the Latest Sri Lanka Travel Stories & Deals",
 };
 
 export const news: NewsItem[] = [
+  operatorGuide,
   {
     slug: "sri-lanka-tourism-promotion-bureau-celebrates-the-world-tourism-day-2024-with-simplicity-and-cultural-elegance",
     title: "Sri Lanka Tourism Promotion Bureau celebrates the World Tourism day 2024 with Simplicity and Cultural elegance",

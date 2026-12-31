@@ -10,10 +10,9 @@ export const STATIC_SEO: ({ path: string; label: string } & SeoText)[] = [
   {
     path: "/",
     label: "Home",
-    title:
-      "Upto 18% OFF Sri Lanka Holiday Packages | Plan Your Sri Lanka Holiday With Local Tour Experts: Private Tours, Custom Itineraries, Wildlife Safaris, Cultural Adventures and Beach Escapes for Every Traveler | Show Lanka Tours",
+    title: "Tour Operators in Sri Lanka | Show Lanka Tours, Since 2002",
     description:
-      "Show Lanka Tours: Top Tour Operators Sri Lanka. Experience customized tour packages, private guides, and exceptional service. Embark on a Sri Lankan adventure with us.",
+      "Local Sri Lanka tour operator since 2002. Private, family and small-group tours with your own chauffeur guide. Get a free custom itinerary.",
   },
   { path: "/sri-lanka-tours", label: "Sri Lanka tours", title: toursPage.seoTitle, description: toursPage.description },
   { path: "/about", label: "About", title: aboutPage.seoTitle, description: aboutPage.description },
@@ -26,7 +25,7 @@ export const STATIC_SEO: ({ path: string; label: string } & SeoText)[] = [
       "Sri Lanka Travel News and Holiday Offers: Local Insights, Seasonal Ideas and Practical Tips for Your Next Island Adventure | Show Lanka Tours",
     description: "Sri Lanka tourism news and travel updates from Show Lanka Tours.",
   },
-  { path: "/sweet-bonanza", label: "Sweet bonanza", title: bonanzaPage.seoTitle, description: bonanzaPage.description },
+  { path: "/sri-lanka-tour-deals", label: "Tour deals", title: bonanzaPage.seoTitle, description: bonanzaPage.description },
   { path: "/faqs", label: "FAQs", title: faqPage.seoTitle, description: faqPage.description },
   { path: "/contact", label: "Contact", title: contactPage.seoTitle, description: contactPage.description },
   { path: "/terms-and-conditions", label: "Terms and conditions", title: termsPage.seoTitle, description: termsPage.description },
@@ -50,7 +49,21 @@ export const tourSeo = (tour: Tour): SeoText => ({
   description: tourIntro(tour),
 });
 
+/** Search results cut longer descriptions off. */
+const MAX_DESCRIPTION = 155;
+
+/** Shortens text to whole sentences where one fits in a useful length, otherwise to whole words. */
+function clip(text: string, max = MAX_DESCRIPTION) {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const sentence = clean.slice(0, max + 1).match(/^.*[.!?](?=\s)/)?.[0];
+  if (sentence && sentence.length >= 70) return sentence;
+  const words = clean.slice(0, max).replace(/\s+\S*$/, "");
+  return `${words.replace(/[\s,;:.–—-]+$/, "")}…`;
+}
+
+/** The admin's SEO page can set a shorter title for a long headline, and its own description. */
 export const newsSeo = (item: NewsItem): SeoText => ({
-  title: `Sri Lanka Travel News: ${item.title}. Find Destination Updates, Holiday Ideas and Local Insights for Planning Your Island Trip | Show Lanka Tours`,
-  description: (item.summary.find((p) => !p.startsWith("## ")) ?? "").slice(0, 300),
+  title: `${item.title} | Show Lanka Tours`,
+  description: clip(item.seoDescription ?? item.summary.find((p) => !p.startsWith("## ")) ?? ""),
 });

@@ -29,6 +29,8 @@ export type Tour = {
   tabs: { name: string; items: string[] }[];
   /** Ordered route stops: key → [lat, lng] */
   map: Record<string, [number, number]>;
+  /** Rich-text introduction (sanitised HTML) from the admin; without it one is composed from the tour's facts */
+  intro?: string;
 };
 
 export type NewsItem = {
@@ -41,6 +43,10 @@ export type NewsItem = {
   video?: string;
   /** Short summary written for the clone; the original article is linked */
   summary: string[];
-  /** Written in the admin: `summary` is the whole article, so no link to showlanka.com */
-  standalone?: boolean;
+  /** Rich-text article body (sanitised HTML) from the admin editor; rendered instead of `summary` */
+  html?: string;
+  /** Person credited in the text; without one the company is the author */
+  author?: string;
+  /** Meta description; without it one is cut from the first paragraph */
+  seoDescription?: string;
 };

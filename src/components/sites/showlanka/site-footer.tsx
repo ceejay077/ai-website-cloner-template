@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import { ASSETS, footerMenus, partnerLogos } from "./data";
+import { Editable } from "./editable";
 import { AtIcon, FacebookIcon, PhoneIcon, YoutubeIcon } from "./icons";
 import { SiteLink } from "./site-link";
 
@@ -24,27 +25,19 @@ export function SiteFooter() {
             </div>
           ))}
           <div className="col-lg-3 col-12">
-            <p>
-              No. 21 - 6/1,
-              <br />
-              Nelu Gardens,
-              <br />
-              Yatiyana, Minuwangda,
-              <br />
-              Sri Lanka.
-            </p>
+            <Editable id="footer.address" />
             <div className="contact-wrapper">
               <div>
                 <PhoneIcon />
-                <span>0094 779 144664</span>
+                <Editable id="footer.phone1" />
               </div>
               <div>
                 <PhoneIcon />
-                <span>0094 112281729</span>
+                <Editable id="footer.phone2" />
               </div>
               <div>
                 <AtIcon />
-                <a href="mailto:showlankatours@gmail.com">showlankatours@gmail.com</a>
+                <Editable id="footer.email" />
               </div>
             </div>
           </div>
@@ -67,7 +60,7 @@ export function SiteFooter() {
               <YoutubeIcon />
             </a>
           </div>
-          <p>&copy; Showlanka tours 2026</p>
+          <Editable id="footer.copyright" />
         </div>
       </div>
     </footer>

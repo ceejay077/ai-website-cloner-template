@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cache } from "react";
 import { newsSeo, STATIC_SEO, staticSeo, tourSeo, type SeoText } from "@/components/sites/showlanka/content/seo";
 import { createClient, createPublicClient } from "@/lib/supabase/server";
+import { siteUrl } from "@/lib/site-url";
 import { adminNews, adminTours } from "./content";
 import { check, toMs } from "./db";
 
@@ -23,11 +24,15 @@ export async function pageMetadata(path: string, defaults: SeoText = staticSeo(p
   const o = (await publicSeo()).get(path);
   const title = o?.title || defaults.title;
   const description = o?.description || defaults.description;
+  const url = `${siteUrl}${path === "/" ? "" : path}`;
   return {
     ...extra,
     title,
+    // Query strings such as ?winter only filter the page, so every variant names the plain URL.
+    ...(extra.robots ? {} : { alternates: { canonical: url } }),
     ...(description ? { description } : {}),
-    openGraph: { title, ...(description ? { description } : {}), ...extra.openGraph },
+    openGraph: { url, siteName: "Show Lanka Tours", type: "website", title, ...(description ? { description } : {}), ...extra.openGraph },
+    twitter: { card: "summary", title, ...(description ? { description } : {}) },
   };
 }
 

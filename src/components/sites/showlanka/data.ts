@@ -1,4 +1,3 @@
-export const SOURCE = "https://www.showlanka.com";
 export const ASSETS = "/sites/showlanka";
 
 export type NavLink = { label: string; href: string; external?: boolean };
@@ -14,9 +13,9 @@ export const mainMenu: NavLink[] = [
 ];
 
 export const heroImages = [
-  { src: `${ASSETS}/hero/sigiriya-world-heritage.jpg`, alt: "sigiriya-world-heritage" },
-  { src: `${ASSETS}/hero/stilt-fishing-sri-lanka.jpg`, alt: "stilt-fishing-sri-lanka" },
-  { src: `${ASSETS}/hero/surfing-srilanka.jpg`, alt: "surfing-srilanka" },
+  { src: `${ASSETS}/hero/sigiriya-world-heritage.jpg`, alt: "Sigiriya rock fortress in Sri Lanka" },
+  { src: `${ASSETS}/hero/stilt-fishing-sri-lanka.jpg`, alt: "Stilt fishermen on the Sri Lankan coast" },
+  { src: `${ASSETS}/hero/surfing-srilanka.jpg`, alt: "Surfing on a Sri Lankan beach" },
 ];
 
 export const heroWords = [
@@ -126,7 +125,7 @@ export const footerMenus: { label: string; links: NavLink[] }[] = [
       { label: "Help desk", href: "/about#our-team" },
       { label: "Guides", href: "/meet-your-travel-gurus#our-guides" },
       { label: "Ground flow support", href: "/meet-your-travel-gurus#ground-support" },
-      { label: "Sweet Bonanza", href: "/sweet-bonanza" },
+      { label: "Tour Deals", href: "/sri-lanka-tour-deals" },
       { label: "Contact us", href: "/contact" },
     ],
   },

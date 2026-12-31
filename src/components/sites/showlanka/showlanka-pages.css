@@ -109,7 +109,8 @@
 }
 .sl .subpage-content { display: flex; }
 .sl .subpage-content h1,
-.sl .subpage-content h2.sub-page-title { margin: 32px 0 24px; }
+.sl .subpage-content h2.sub-page-title,
+.sl .subpage-content [class*="like-h"].sub-page-title { margin: 32px 0 24px; }
 .sl .subpage-content h3,
 .sl .subpage-content h4 { position: relative; margin: 32px 0; }
 .sl .subpage-content h3::after,
@@ -128,7 +129,7 @@
   .sl .subpage-content h3::after,
   .sl .subpage-content h4::after { width: 60px; }
 }
-.sl .subpage-content .wp-block-heading { font-size: 18px; margin: 48px 0 16px; }
+.sl .subpage-content .terms-text h3 { font-size: 18px; margin: 48px 0 16px; }
 .sl .header-image-title {
   color: var(--sl-blue);
   line-height: 1.5rem;
@@ -285,6 +286,35 @@
 .sl .post-single-container h3 { font-size: 16px; text-transform: uppercase; margin: 20px 0; }
 .sl .post-single-container h4 { font-size: 16px; text-transform: uppercase; margin: 20px 0; }
 .sl .post-single-container .source-note { font-size: 14px; }
+
+/* Rich-text articles written in the admin editor */
+.sl .post-content h2 { font-size: 20px; line-height: 1.3; margin: 28px 0 12px; }
+.sl .post-content ol { padding-left: 2rem; }
+.sl .post-content li > p { margin: 0 0 4px; }
+.sl .post-content a { color: #0057a7; text-decoration: underline; }
+.sl .post-content img { display: block; max-width: 100%; height: auto; margin: 24px auto; border-radius: 8px; }
+.sl .post-content blockquote { margin: 20px 0; padding: 4px 0 4px 16px; border-left: 4px solid #04d9b6; color: #444; font-style: italic; }
+.sl .post-content hr { margin: 28px 0; border: 0; border-top: 1px solid #ddd; }
+.sl .post-content .table-wrap { margin: 20px 0; overflow-x: auto; }
+.sl .post-content table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.sl .post-content th,
+.sl .post-content td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; vertical-align: top; }
+.sl .post-content th { background: #f4f6f8; font-weight: 600; }
+.sl .post-content th p,
+.sl .post-content td p { margin: 0; }
+
+/* Page text written in the admin ("Page content"): the parts the page styles do not cover */
+.sl .rich-text li > p { margin: 0 0 4px; }
+.sl .rich-text img { display: block; max-width: 100%; height: auto; margin: 24px auto; border-radius: 8px; }
+.sl .rich-text blockquote { margin: 20px 0; padding: 4px 0 4px 16px; border-left: 4px solid #04d9b6; color: #444; font-style: italic; }
+.sl .rich-text hr { margin: 28px 0; border: 0; border-top: 1px solid #ddd; }
+.sl .rich-text .table-wrap { margin: 20px 0; overflow-x: auto; }
+.sl .rich-text table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.sl .rich-text th,
+.sl .rich-text td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; vertical-align: top; }
+.sl .rich-text th { background: #f4f6f8; font-weight: 600; }
+.sl .rich-text th p,
+.sl .rich-text td p { margin: 0; }
 
 .sl .tour-details-container {
   display: flex;
@@ -594,7 +624,8 @@
   background-position: center;
   min-height: 300px;
 }
-.sl .twothirdcol-container h3 {
+.sl .twothirdcol-container h3,
+.sl .twothirdcol-container .like-h3 {
   color: var(--sl-blue);
   text-transform: uppercase;
   margin: 0 0 24px;
@@ -630,7 +661,8 @@
   background-repeat: no-repeat;
   background-position: center;
 }
-.sl .bordered-posts .fourcol-container h3 { font-size: 18px; font-weight: 500; color: #000; margin-top: 16px; }
+.sl .bordered-posts .fourcol-container h3,
+.sl .bordered-posts .fourcol-container .like-h3 { font-size: 18px; font-weight: 500; color: #000; margin-top: 16px; }
 #our-team,
 .sl .our-team,
 .sl .our-guides { text-align: center; }
@@ -944,13 +976,15 @@
   .sl .thank-you__steps { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 }
 .sl .thank-you__steps li { display: flex; gap: 0.75rem; align-items: flex-start; }
-.sl .thank-you__steps h2 {
+.sl .thank-you__steps h2,
+.sl .thank-you__steps .like-h2 {
   margin: 0 0 0.25rem;
   font-size: 14px;
   font-weight: 600;
   color: #333;
 }
-.sl .thank-you__steps p { margin: 0; font-size: 13px; line-height: 1.5; }
+.sl .thank-you__steps p:not(.like-h2),
+.sl .thank-you__steps .like-p { margin: 0; font-size: 13px; line-height: 1.5; }
 .sl .thank-you__step-num {
   flex: none;
   display: inline-flex;
@@ -965,7 +999,8 @@
   font-weight: 600;
 }
 .sl .thank-you__contact { margin: 0 0 2rem; }
-.sl .thank-you__contact > p { margin: 0 0 0.75rem; font-weight: 600; color: #333; }
+.sl .thank-you__contact > p,
+.sl .thank-you__contact > .like-p { margin: 0 0 0.75rem; font-weight: 600; color: #333; }
 .sl .thank-you__contact ul {
   display: flex;
   flex-wrap: wrap;

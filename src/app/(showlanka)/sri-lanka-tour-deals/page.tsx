@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
 import { BonanzaCarousel } from "@/components/sites/showlanka/bonanza";
 import { bonanzaPage } from "@/components/sites/showlanka/content/pages";
-import { SubPageHero } from "@/components/sites/showlanka/subpage-parts";
+import { Editable } from "@/components/sites/showlanka/editable";
+import { SubPageHero } from "@/components/sites/showlanka/sub-page-hero";
 import { pageMetadata } from "@/lib/server/seo";
 
-export const generateMetadata = (): Promise<Metadata> => pageMetadata("/sweet-bonanza");
+export const generateMetadata = (): Promise<Metadata> => pageMetadata("/sri-lanka-tour-deals");
 
-export default function SweetBonanzaPage() {
+export default function TourDealsPage() {
   return (
     <>
-      <SubPageHero hero={bonanzaPage.hero} />
+      <SubPageHero page="bonanza" hero={bonanzaPage.hero} />
       <section className="flex package-content">
         <div className="container">
-          <h1 className="sub-page-title border-after">{bonanzaPage.heading}</h1>
-          <p>{bonanzaPage.intro}</p>
+          <Editable id="bonanza.title" className="sub-page-title border-after" />
+          <Editable id="bonanza.intro" />
         </div>
       </section>
       <section className="bonanza-list">

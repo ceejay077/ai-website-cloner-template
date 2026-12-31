@@ -84,7 +84,7 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 
 const SITE = (process.env.SITE_URL || "https://showlanka.com").replace(/\/$/, "");
 const LOGO = `${SITE}/sites/showlanka/images/logo.png`;
-const WHATSAPP = "+94 77 914 4664";
+const WHATSAPP = "+94 779 144 664";
 const EMPTY = '<span style="color:#aaa">—</span>';
 
 const section = (title: string) =>
