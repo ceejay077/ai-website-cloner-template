@@ -145,8 +145,7 @@ export async function saveNews(_prev: FormState, formData: FormData): Promise<Fo
   if (!draft) return { errors: ["The form could not be read. Please try again."] };
   const original = String(formData.get("original") ?? "");
   const builtin = !!original && isBuiltinNews(original);
-  // Only built-in posts can link to an original article on showlanka.com.
-  const result = draftToNews({ ...draft, body: sanitizeArticleHtml(String(draft.body ?? "")), linkOriginal: builtin && draft.linkOriginal });
+  const result = draftToNews({ ...draft, body: sanitizeArticleHtml(String(draft.body ?? "")) });
   if (!result.ok) return { errors: result.errors };
   const item = result.value;
 

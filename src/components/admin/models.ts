@@ -190,8 +190,6 @@ export type NewsDraft = {
   /** Article as HTML from the rich-text editor */
   body: string;
   published: boolean;
-  /** Built-in posts summarise an article on showlanka.com and link to it */
-  linkOriginal: boolean;
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -209,7 +207,6 @@ export const emptyNews = (): NewsDraft => ({
   video: "",
   body: "",
   published: true,
-  linkOriginal: false,
 });
 
 export function newsToDraft(n: NewsItem, published = true): NewsDraft {
@@ -223,7 +220,6 @@ export function newsToDraft(n: NewsItem, published = true): NewsDraft {
     video: n.video ?? "",
     body: n.html ?? summaryToHtml(n.summary),
     published,
-    linkOriginal: !n.standalone,
   };
 }
 
@@ -302,7 +298,6 @@ export function draftToNews(d: NewsDraft): Result<NewsItem> {
       ...(video ? { video } : {}),
       summary,
       html,
-      ...(d.linkOriginal ? {} : { standalone: true }),
     },
   };
 }

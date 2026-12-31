@@ -2,8 +2,7 @@ import { operatorGuide } from "./operator-guide";
 import type { NewsItem } from "./types";
 
 // Titles, dates and images mirror showlanka.com/news-offers. The source posts reprint
-// press articles in full; the clone carries a short original summary instead and links
-// to the post on showlanka.com for the complete text.
+// press articles in full; the clone carries a short original summary instead.
 export const newsHero = {
   image: "2024/06/134495_b96a2d15.jpg",
   alt: "stilt fishing sri lanka",

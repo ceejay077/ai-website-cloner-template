@@ -92,12 +92,6 @@ export function NewsForm({ initial, original, builtin }: { initial: NewsDraft; o
                   }}
                 />
               </Field>
-              {builtin && (
-                <label className="flex items-start gap-2 text-sm">
-                  <input type="checkbox" className="mt-0.5 size-4 accent-[#0057a7]" checked={d.linkOriginal} onChange={(e) => set("linkOriginal", e.target.checked)} />
-                  Link to the full original article on showlanka.com
-                </label>
-              )}
             </div>
           </Card>
           <Card title="Media">
