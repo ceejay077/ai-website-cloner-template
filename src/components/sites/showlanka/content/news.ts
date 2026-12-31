@@ -1,3 +1,4 @@
+import { operatorGuide } from "./operator-guide";
 import type { NewsItem } from "./types";
 
 // Titles, dates and images mirror showlanka.com/news-offers. The source posts reprint
@@ -11,6 +12,7 @@ export const newsHero = {
 };
 
 export const news: NewsItem[] = [
+  operatorGuide,
   {
     slug: "sri-lanka-tourism-promotion-bureau-celebrates-the-world-tourism-day-2024-with-simplicity-and-cultural-elegance",
     title: "Sri Lanka Tourism Promotion Bureau celebrates the World Tourism day 2024 with Simplicity and Cultural elegance",

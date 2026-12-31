@@ -47,4 +47,6 @@ export type NewsItem = {
   html?: string;
   /** Written in the admin: `summary` is the whole article, so no link to showlanka.com */
   standalone?: boolean;
+  /** Meta description; without it one is cut from the first paragraph */
+  seoDescription?: string;
 };

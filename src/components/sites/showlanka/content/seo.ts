@@ -51,5 +51,5 @@ export const tourSeo = (tour: Tour): SeoText => ({
 
 export const newsSeo = (item: NewsItem): SeoText => ({
   title: `Sri Lanka Travel News: ${item.title}. Find Destination Updates, Holiday Ideas and Local Insights for Planning Your Island Trip | Show Lanka Tours`,
-  description: (item.summary.find((p) => !p.startsWith("## ")) ?? "").slice(0, 300),
+  description: item.seoDescription ?? (item.summary.find((p) => !p.startsWith("## ")) ?? "").slice(0, 300),
 });
