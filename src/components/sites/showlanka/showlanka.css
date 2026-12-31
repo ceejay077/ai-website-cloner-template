@@ -474,6 +474,7 @@
 /* The <h1>: takes its look from .hero-title */
 .sl .overlay-tagline .hero-prefix {
   margin: 0;
+  padding: 0 clamp(1rem, 6vw, 8rem);
   font: inherit;
   letter-spacing: inherit;
   text-wrap: balance;
