@@ -29,7 +29,7 @@ export default async function ToursPage() {
           {["length", "style", "faq"].map((part) => (
             <article key={part}>
               <Editable id={`tours.${part}.title`} className="section-title" />
-              <Editable id={`tours.${part}.body`} />
+              <Editable id={`tours.${part}.body`} className="terms-text" />
             </article>
           ))}
         </div>

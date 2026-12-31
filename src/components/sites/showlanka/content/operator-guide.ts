@@ -9,7 +9,7 @@ export const operatorGuide: NewsItem = {
   title: "How to Choose a Sri Lanka Tour Operator",
   date: "December 31, 2026",
   card: "2024/07/Manoj-7-640x360.jpg",
-  hero: "2024/07/Manoj-7-640x360.jpg",
+  hero: "/sites/showlanka/hero/sigiriya-world-heritage-1600.webp",
   seoDescription:
     "Check an SLTDA registration, verify your guide's licence, read a quote line by line and spot red flags before you book a Sri Lanka tour operator.",
   author: "Janaka Wanniarachchi",
