@@ -21,3 +21,27 @@
   to = "/how-to-choose-a-sri-lanka-tour-operator"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/winter-tours"
+  to = "/sri-lanka-tours?winter"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/category/packages/winter"
+  to = "/sri-lanka-tours?winter"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/category/packages/family"
+  to = "/sri-lanka-tours?family"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/category/news"
+  to = "/news-offers"
+  status = 301
+  force = true
