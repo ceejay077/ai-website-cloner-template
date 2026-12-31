@@ -32,7 +32,7 @@ export async function pageMetadata(path: string, defaults: SeoText = staticSeo(p
     ...(extra.robots ? {} : { alternates: { canonical: url } }),
     ...(description ? { description } : {}),
     openGraph: { url, siteName: "Show Lanka Tours", type: "website", title, ...(description ? { description } : {}), ...extra.openGraph },
-    twitter: { card: "summary_large_image", title, ...(description ? { description } : {}) },
+    twitter: { card: "summary", title, ...(description ? { description } : {}) },
   };
 }
 

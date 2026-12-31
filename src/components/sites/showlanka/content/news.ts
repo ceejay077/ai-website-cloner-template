@@ -5,7 +5,7 @@ import type { NewsItem } from "./types";
 // press articles in full; the clone carries a short original summary instead.
 export const newsHero = {
   image: "2024/06/134495_b96a2d15.jpg",
-  alt: "stilt fishing sri lanka",
+  alt: "Stilt fishermen in Sri Lanka",
   title: "Sri Lanka Travel News, Tips & Offers",
   subtitle: "Stay Updated on the Latest Sri Lanka Travel Stories & Deals",
 };

@@ -64,7 +64,7 @@ export async function adminMediaCatalog(): Promise<MediaGroup[]> {
       slots: [
         ...heroImages.map((h, i) => ({ url: h.src, alt: h.alt, where: `Home: slideshow ${i + 1}` })),
         ...packages.map((p) => ({ url: `${ASSETS}/packages/${p.image}`, alt: p.title, where: `Home: ${p.title}` })),
-        { url: `${ASSETS}/images/lotus-tower.jpg`, alt: "Tour of the month", where: "Home: Tour of the month" },
+        { url: `${ASSETS}/images/lotus-tower.jpg`, alt: "Lotus Tower in Colombo, Sri Lanka", where: "Home: Tour of the month" },
         { url: `${ASSETS}/images/review-pic.png`, alt: "Happy customer", where: "Home: review video" },
       ],
     },

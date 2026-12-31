@@ -9,12 +9,12 @@ const SPEED = 0.6;
 
 /** `children` is the heading and text shown over the image. */
 export function TourOfTheMonth({ children }: { children: ReactNode }) {
-  const bgRef = useRef<HTMLDivElement>(null);
+  const articleRef = useRef<HTMLElement>(null);
 
   // Same parallax as theme.js: translateY((scrollTop - elementTop) * 0.6) while in view.
   // Like jQuery's offset(), elementTop includes the transform already applied.
   useEffect(() => {
-    const el = bgRef.current;
+    const el = articleRef.current?.firstElementChild as HTMLElement | null | undefined;
     if (!el) return;
     const onScroll = () => {
       const scroll = window.scrollY;
@@ -30,8 +30,8 @@ export function TourOfTheMonth({ children }: { children: ReactNode }) {
 
   return (
     <section className="special-tour-section">
-      <article className="fullpage-container">
-        <BgImage ref={bgRef} className="bg-image-container" label="Tour of the month" url={`${ASSETS}/images/lotus-tower.jpg`} />
+      <article ref={articleRef} className="fullpage-container">
+        <BgImage className="bg-image-container" label="Lotus Tower in Colombo, Sri Lanka" url={`${ASSETS}/images/lotus-tower.jpg`} />
         <div className="flex flex-col text-content">
           {children}
           <Link className="common-btn" href="/sri-lanka-express">

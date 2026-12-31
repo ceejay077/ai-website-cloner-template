@@ -12,6 +12,12 @@ import { SiteImg } from "./media";
 const SLIDE_INTERVAL = 5000; // Owl Carousel autoplay default
 const WORD_INTERVAL = 5000;
 
+/** Smaller WebP copies sit next to each hero JPEG. */
+const heroSrcSet = (jpg: string) => {
+  const base = jpg.replace(/\.jpg$/, "");
+  return `${base}-1080.webp 1080w, ${base}-1600.webp 1600w, ${jpg} 2400w`;
+};
+
 type Props = {
   tourRadar: TourRadarSummary;
   /** Text of the page's <h1> */
@@ -46,7 +52,17 @@ export function HeroSection({ tourRadar, heading, words, subtitle }: Props) {
           <div className="hero-slides" aria-roledescription="carousel">
             {heroImages.map((image, i) => (
               <div key={image.src} className={`hero-slide${i === slide ? " active" : ""}`} aria-hidden={i !== slide}>
-                <SiteImg src={image.src} alt={image.alt} width={2400} height={1600} fetchPriority={i === 0 ? "high" : "auto"} />
+                <SiteImg
+                  src={image.src}
+                  srcSet={heroSrcSet(image.src)}
+                  sizes="(max-width: 991px) 100vw, max(100vw, 150vh)"
+                  alt={image.alt}
+                  width={2400}
+                  height={1600}
+                  fetchPriority={i === 0 ? "high" : "low"}
+                  // Lazy images do not delay the load event, which ends the preloader. Later slides fade in after 5s.
+                  loading={i === 0 ? "eager" : "lazy"}
+                />
               </div>
             ))}
           </div>

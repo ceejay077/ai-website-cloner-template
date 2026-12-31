@@ -11,7 +11,7 @@ export const toursPage = {
     "Discover Sri Lanka's top destinations with Show Lanka Tours. Custom tour packages featuring cultural, adventure, and wildlife experiences.",
   hero: {
     image: "2024/05/st-clair-waterfall.jpg",
-    alt: "",
+    alt: "St Clair's Falls in the Sri Lankan hill country",
     title: "Sri Lanka Tour Packages – Custom Holidays for Every Traveler",
     subtitle: "Group Tours, Private Trips & Tailor-Made Itineraries Across Sri Lanka",
   } satisfies Hero,
@@ -81,7 +81,7 @@ export const aboutPage = {
   description: "About Show Lanka Tours, a local Sri Lanka tour operator founded in 2002.",
   hero: {
     image: "2024/07/difference_20between_20mission_20and_20vision.webp",
-    alt: "vision mission and our tourism",
+    alt: "Sri Lanka hill country",
     title: "About Show Lanka Tours – Sri Lanka's Trusted Local Tour Operator",
     subtitle: "Personalized Sri Lanka Holidays Crafted by Local Travel Experts",
   } satisfies Hero,
@@ -138,7 +138,7 @@ export const gurusPage = {
   description: "Meet the Show Lanka Tours ground support team and chauffeur guides.",
   hero: {
     image: "2024/06/239062_639cd2783b15c.jpg",
-    alt: "Leopard in wilpattu",
+    alt: "Leopard in Wilpattu National Park, Sri Lanka",
     title: "Meet Your Sri Lanka Travel Experts – Guides & Drivers",
     subtitle: "Experienced, English-Speaking Local Guides Dedicated to Every Journey",
   } satisfies Hero,
@@ -185,7 +185,7 @@ export const storiesPage = {
   seoTitle:
     "Real Sri Lanka Travel Stories and Guest Reviews | Watch Video Testimonials From Travelers Who Explored the Island With Our Local Guides | Show Lanka Tours",
   description: "Video stories from travellers who toured Sri Lanka with Show Lanka Tours.",
-  hero: { image: "2024/08/Yala.jpg", alt: "Leopard family in Yala" } satisfies Hero,
+  hero: { image: "2024/08/Yala.jpg", alt: "Leopard family in Yala National Park, Sri Lanka" } satisfies Hero,
   heading: "Sri Lanka Travel Stories & Real Experiences",
   intro:
     "Hear it from the people who travelled with us. These short videos were recorded by guests during and after their trips — press play to watch here, or open them on YouTube.",
@@ -207,7 +207,7 @@ export const faqPage = {
   seoTitle:
     "Sri Lanka Tour FAQs | Find Answers About Airport Transfers, Chauffeur Guides, Itinerary Changes, Accommodation, Payments and Travel Advice | Show Lanka Tours",
   description: "Answers to common questions about travelling in Sri Lanka with Show Lanka Tours.",
-  hero: { image: "2024/05/arugambay.jpg", alt: "Arugambay beach Sri Lanka" } satisfies Hero,
+  hero: { image: "2024/05/arugambay.jpg", alt: "Arugam Bay beach, Sri Lanka" } satisfies Hero,
   faqs: [
     { q: "Who will pick up the travelers from the airport arrival terminal?", a: "Our airport representative meets you in the arrivals hall holding a name board and introduces you to the chauffeur guide who will stay with you for the whole tour." },
     { q: "If my flight gets delayed, how do I catch my taxi?", a: "Send a WhatsApp message to +94 779 144 664 as soon as you know, and we will rearrange the pickup." },
@@ -319,7 +319,7 @@ export const contactPage = {
   description: "Get in touch with Show Lanka Tours to plan your Sri Lanka trip.",
   hero: {
     image: "2024/06/beach-5812300_1920.jpg",
-    alt: "",
+    alt: "Sri Lanka beach",
     title: "Contact Show Lanka Tours – Plan Your Sri Lanka Trip",
     subtitle: "Get a Custom Quote or Speak With Our Local Travel Team Today",
   } satisfies Hero,
